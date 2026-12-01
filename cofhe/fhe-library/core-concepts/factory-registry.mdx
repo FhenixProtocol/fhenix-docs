@@ -3,7 +3,7 @@ title: "Factory Registry"
 description: "How an approved factory puts the contracts it deploys on the TaskManager access list, and removes them again"
 ---
 
-On a network where the TaskManager access list is enabled, CoFHE accepts FHE operations only from contracts on that list. The `FactoryRegistry` contract lets a factory put each contract it deploys on the list, without a request to Fhenix for each one. Read this page if your protocol deploys many contracts that use FHE, up to 500 per factory.
+On a network where the TaskManager access list is enabled, CoFHE accepts FHE operations only from contracts on that list. The `FactoryRegistry` contract lets a factory put each contract it deploys on the list, without a request to Fhenix for each one. Read this page if your protocol deploys many contracts that use FHE: 500 per factory by default, more on request.
 
 ## How the registry works
 
@@ -19,7 +19,7 @@ Your contracts never call the registry to use FHE. They call `FHE.sol` as usual,
 
 <Steps>
   <Step title="Send your factory addresses">
-    Send Fhenix the address of your factory on each network, through [support](/cofhe/get-started/introduction/support-and-feedback). Fhenix approves it on testnet first, then on mainnet. The public testnets keep the access list disabled, so a testnet run proves your calls work, not that the list blocks other contracts.
+    Send Fhenix the address of your factory on each network, through [support](/cofhe/get-started/introduction/support-and-feedback), and how many contracts you expect it to deploy. Fhenix approves it on testnet first, then on mainnet, and sets its tree limit: 500 by default, at most 65,535. The public testnets keep the access list disabled, so a testnet run proves your calls work, not that the list blocks other contracts.
   </Step>
   <Step title="Call register from your factory">
     Register every contract the factory deploys. A contract that uses FHE in its constructor must be on the list before it is deployed, so register its predicted address first.
@@ -39,18 +39,21 @@ interface IFactoryRegistry {
     event Unregistered(address indexed target, address indexed caller, uint256 count);
 
     error NotRegistered();
+    error CallerNotOnAccessList();
     error InvalidChild();
     error AlreadyRegistered();
     error AlreadyOnAccessList();
     error MaxDepthExceeded();
     error TreeFull();
+    error FactoryIsSuspended();
     error NotAllowed();
 
     function register(address[] calldata children) external;
     function unregister(address target) external;
     function nodeOf(address account) external view returns (address parent, uint8 depth);
     function treeSizeOf(address root) external view returns (uint256);
-    function MAX_TREE_SIZE() external view returns (uint256);
+    function treeLimitOf(address root) external view returns (uint256);
+    function isSuspended(address factory) external view returns (bool);
     function MAX_DEPTH() external view returns (uint256);
 }
 ```
@@ -61,6 +64,8 @@ interface IFactoryRegistry {
 | <code style={{ whiteSpace: "nowrap" }}>unregister</code> | Removes the target and every contract below it, and takes them off the access list. The caller must be the target itself, a contract above it, or Fhenix. |
 | <code style={{ whiteSpace: "nowrap" }}>nodeOf</code> | The parent and depth of an address. A zero parent means the address is not registered. An approved factory has the registry as its parent and depth 0. |
 | <code style={{ whiteSpace: "nowrap" }}>treeSizeOf</code> | The number of live contracts below an approved factory. |
+| <code style={{ whiteSpace: "nowrap" }}>treeLimitOf</code> | The most live contracts an approved factory's tree can hold. Fhenix sets it. |
+| <code style={{ whiteSpace: "nowrap" }}>isSuspended</code> | Whether Fhenix suspended an approved factory. |
 
 ## Register a contract that uses FHE in its constructor
 
@@ -95,7 +100,7 @@ contract VaultFactory {
     }
 
     function deploy(bytes32 salt, address token) external returns (Vault vault) {
-        // An open deploy lets anyone fill the 500-contract tree.
+        // An open deploy lets anyone fill the tree up to its limit.
         require(msg.sender == owner, "not owner");
         bytes32 codeHash = keccak256(abi.encodePacked(type(Vault).creationCode, abi.encode(token)));
         address[] memory children = new address[](1);
@@ -119,9 +124,10 @@ A contract that does not use FHE in its constructor can be deployed first and re
 - **One parent:** an address is registered once. To move it, unregister it first. This also removes every contract below it.
 - **No takeover:** an address that is already on the access list cannot be registered.
 - **No code needed:** you can register an address before a contract exists there.
-- **Tree size:** at most 500 live contracts below one approved factory. Unregistering frees room.
+- **Tree limit:** the live contracts below one approved factory, 500 by default. Fhenix can set a higher limit, up to 65,535. `treeLimitOf` returns it. Unregistering frees room.
 - **Depth:** at most 8 levels. A level is added only when a registered contract registers contracts of its own. If your factory deploys only plain contracts, they all sit on one level.
 - **Fhenix can remove any contract,** for example after abuse. Removing your factory removes its whole tree.
+- **Fhenix can suspend your factory.** No contract in its tree can then register, and its contracts lose FHE access. Registry entries stay, so Fhenix can restore the tree.
 
 <Warning>
 A registered contract that makes arbitrary calls for its users, such as a smart wallet, a proxy, or a multicall, lets those users call `register` and `unregister` as that contract. They can give FHE access to any address, or remove the contracts below it. Do not register such contracts, or tell Fhenix before you do.
@@ -132,11 +138,13 @@ A registered contract that makes arbitrary calls for its users, such as a smart 
 | Error | Cause |
 |---|---|
 | `NotRegistered` | The caller of `register`, or the target of `unregister`, is not registered. |
+| `CallerNotOnAccessList` | The caller of `register` is registered but no longer on the access list. |
 | `InvalidChild` | An address is the zero address or the registry itself. |
 | `AlreadyRegistered` | An address already has a parent. |
 | `AlreadyOnAccessList` | An address is already on the access list. |
 | `MaxDepthExceeded` | The new contracts would sit deeper than 8 levels. |
-| `TreeFull` | The tree would hold more than 500 live contracts. |
+| `TreeFull` | The tree would hold more live contracts than its limit. |
+| `FactoryIsSuspended` | Fhenix suspended the approved factory of this tree. |
 | `NotAllowed` | The caller is not the target, a contract above it, or Fhenix. |
 
 ## Gas
@@ -145,8 +153,8 @@ Whole transactions, measured in tests without proxy overhead:
 
 | Contracts in one call | `register` | `unregister` |
 |---|---|---|
-| 1 | 142,000 | 87,000 |
-| 5 | 438,000 | 160,000 |
-| 10 | 808,000 | 262,000 |
+| 1 | 146,000 | 86,000 |
+| 5 | 445,000 | 163,000 |
+| 10 | 819,000 | 270,000 |
 
-Each extra contract in a `register` call costs about 75,000 gas. On a network with the 16,777,216 gas limit per transaction, one `register` call holds about 220 contracts. Unregistering a full tree measured at most 11.4 million gas, in its deepest shape, so one call can always remove a whole tree.
+Each extra contract in a `register` call costs about 75,500 gas. On a network with the 16,777,216 gas limit per transaction, one `register` call holds about 220 contracts. A tree of 500 measured at most 11.4 million gas to unregister, in its deepest shape, so one call removes it. Unregister a larger tree branch by branch.
