@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Fhenix Documentation",
-  "description": "Documentation for Fhenix products: CoFHE and the Wallet Module.",
+  "description": "Documentation for Fhenix products: CoFHE and the Fhenix App.",
   "seo": {
     "metatags": {
       "og:site_name": "Fhenix Documentation",
@@ -297,83 +297,42 @@
         ]
       },
       {
-        "product": "Wallet Module",
+        "product": "Fhenix App",
         "icon": "wallet",
         "groups": [
           {
             "group": "Get started",
             "icon": "play",
             "pages": [
-              "wallet/index",
-              "wallet/get-started"
+              "app/index",
+              "app/get-started"
             ]
           },
           {
-            "group": "Use the wallet",
+            "group": "Use the app",
             "icon": "mobile-screen",
             "pages": [
-              {
-                "group": "Balances and tokens",
-                "icon": "coins",
-                "root": "wallet/balances-and-tokens/index",
-                "pages": [
-                  "wallet/balances-and-tokens/your-portfolio",
-                  "wallet/balances-and-tokens/dual-token-details",
-                  "wallet/balances-and-tokens/wrapped-token-details",
-                  "wallet/balances-and-tokens/choose-a-token"
-                ]
-              },
-              {
-                "group": "Moving assets",
-                "icon": "arrow-right-arrow-left",
-                "root": "wallet/moving-assets/index",
-                "pages": [
-                  "wallet/moving-assets/shield-tokens",
-                  "wallet/moving-assets/unshield-tokens",
-                  "wallet/moving-assets/claim-unshielded-tokens",
-                  "wallet/moving-assets/send-tokens",
-                  "wallet/moving-assets/view-activity"
-                ]
-              },
-              {
-                "group": "Settings and permits management",
-                "icon": "gear",
-                "root": "wallet/settings-and-permits/index",
-                "pages": [
-                  "wallet/settings-and-permits/settings",
-                  "wallet/settings-and-permits/manage-access-permits",
-                  "wallet/settings-and-permits/create-viewing-permit"
-                ]
-              }
+              "app/dashboard",
+              "app/shield",
+              "app/unshield",
+              "app/send",
+              "app/permits",
+              "app/apps"
+            ]
+          },
+          {
+            "group": "Trading",
+            "icon": "chart-line",
+            "pages": [
+              "app/trading/index"
             ]
           },
           {
             "group": "Help",
             "icon": "life-ring",
             "pages": [
-              {
-                "group": "Troubleshooting",
-                "icon": "wrench",
-                "root": "wallet/troubleshooting/index",
-                "pages": [
-                  "wallet/troubleshooting/use-the-privacy-center",
-                  "wallet/troubleshooting/restore-missing-private-balances",
-                  "wallet/troubleshooting/resolve-decryption-failures"
-                ]
-              },
-              "wallet/faq"
-            ]
-          }
-        ]
-      },
-      {
-        "product": "Trading",
-        "icon": "chart-line",
-        "groups": [
-          {
-            "group": "Trading",
-            "pages": [
-              "trading/index"
+              "app/troubleshooting",
+              "app/faq"
             ]
           }
         ]
@@ -565,6 +524,130 @@
     {
       "source": "/litepaper/:slug*",
       "destination": "/"
+    },
+    {
+      "source": "/wallet",
+      "destination": "/app"
+    },
+    {
+      "source": "/wallet/index",
+      "destination": "/app"
+    },
+    {
+      "source": "/wallet/get-started",
+      "destination": "/app/get-started"
+    },
+    {
+      "source": "/wallet/faq",
+      "destination": "/app/faq"
+    },
+    {
+      "source": "/wallet/balances-and-tokens",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/balances-and-tokens/index",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/balances-and-tokens/your-portfolio",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/balances-and-tokens/dual-token-details",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/balances-and-tokens/wrapped-token-details",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/balances-and-tokens/choose-a-token",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/moving-assets",
+      "destination": "/app/shield"
+    },
+    {
+      "source": "/wallet/moving-assets/index",
+      "destination": "/app/shield"
+    },
+    {
+      "source": "/wallet/moving-assets/shield-tokens",
+      "destination": "/app/shield"
+    },
+    {
+      "source": "/wallet/moving-assets/unshield-tokens",
+      "destination": "/app/unshield"
+    },
+    {
+      "source": "/wallet/moving-assets/claim-unshielded-tokens",
+      "destination": "/app/unshield"
+    },
+    {
+      "source": "/wallet/moving-assets/send-tokens",
+      "destination": "/app/send"
+    },
+    {
+      "source": "/wallet/moving-assets/view-activity",
+      "destination": "/app/dashboard"
+    },
+    {
+      "source": "/wallet/settings-and-permits",
+      "destination": "/app/permits"
+    },
+    {
+      "source": "/wallet/settings-and-permits/index",
+      "destination": "/app/permits"
+    },
+    {
+      "source": "/wallet/settings-and-permits/settings",
+      "destination": "/app/permits"
+    },
+    {
+      "source": "/wallet/settings-and-permits/manage-access-permits",
+      "destination": "/app/permits"
+    },
+    {
+      "source": "/wallet/settings-and-permits/create-viewing-permit",
+      "destination": "/app/permits"
+    },
+    {
+      "source": "/wallet/troubleshooting",
+      "destination": "/app/troubleshooting"
+    },
+    {
+      "source": "/wallet/troubleshooting/index",
+      "destination": "/app/troubleshooting"
+    },
+    {
+      "source": "/wallet/troubleshooting/use-the-privacy-center",
+      "destination": "/app/troubleshooting"
+    },
+    {
+      "source": "/wallet/troubleshooting/restore-missing-private-balances",
+      "destination": "/app/troubleshooting"
+    },
+    {
+      "source": "/wallet/troubleshooting/resolve-decryption-failures",
+      "destination": "/app/troubleshooting"
+    },
+    {
+      "source": "/wallet/:slug*",
+      "destination": "/app"
+    },
+    {
+      "source": "/trading",
+      "destination": "/app/trading"
+    },
+    {
+      "source": "/trading/index",
+      "destination": "/app/trading"
+    },
+    {
+      "source": "/trading/:slug*",
+      "destination": "/app/trading"
     }
   ],
   "integrations": {

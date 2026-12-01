@@ -5,9 +5,9 @@ description: Add a new Fhenix product to the docs site - its folder, landing-pag
 
 # Add a product to the Fhenix docs
 
-Each product is one folder at the repo root, served under its own URL prefix: `wallet/` is served at `docs.fhenix.io/wallet`. A product needs no Mintlify, DNS, or domain change. Everything is in this repo, in one pull request.
+Each product is one folder at the repo root, served under its own URL prefix: `app/` is served at `docs.fhenix.io/app`. A product needs no Mintlify, DNS, or domain change. Everything is in this repo, in one pull request.
 
-The Wallet Module is the reference. When a step is unclear, copy what `wallet/` does.
+The Fhenix App is the reference. When a step is unclear, copy what `app/` does.
 
 ## 1. Collect the inputs
 
@@ -15,8 +15,8 @@ Ask for any value the request does not give. Do not invent them.
 
 | Input | Example | Used in |
 |---|---|---|
-| Display name | `Wallet Module` | navigation, card, page titles |
-| Slug | `wallet` | folder and URL. Lowercase, one word or kebab-case. Must not clash with an existing folder or redirect source in `docs.json`. |
+| Display name | `Fhenix App` | navigation, card, page titles |
+| Slug | `app` | folder and URL. Lowercase, one word or kebab-case. Must not clash with an existing folder or redirect source in `docs.json`: `wallet` and `trading` are taken by redirects to `app/`. |
 | Icon | `wallet` | a Font Awesome name, as the other products use |
 | One-line description | "The FHE coprocessor. Write Solidity contracts…" | the landing card and the `description` of `<slug>/index.mdx` |
 | Status | `Live` or `Coming soon` | the card badge and the first page |
@@ -25,7 +25,7 @@ Ask for any value the request does not give. Do not invent them.
 
 ## 2. Create the product folder
 
-Create `<slug>/index.mdx`. For a product with no content yet, copy `wallet/index.mdx` and change the name:
+Create `<slug>/index.mdx`. For a product with no content yet, use this template and change the name:
 
 ```mdx
 ---
@@ -41,9 +41,9 @@ The <Display name> documentation is in progress.
 For encrypted computation on Fhenix today, see the [CoFHE documentation](/cofhe).
 ```
 
-Fix the article for the name. "The Fhenix Wallet Module" needs "the", but "Fhenix Trading" does not. Check every sentence that names the product, here and in `AGENTS.md`.
+Fix the article for the name. "The Fhenix App" needs "the", but "Fhenix Trading" does not. Check every sentence that names the product, here and in `AGENTS.md`.
 
-Create `<slug>/AGENTS.md` from `wallet/AGENTS.md`: change the heading, the folder, the URL prefix, the reviewers, and the status line. Keep the "Facts" rules as they are. Add a "Workflow" section when the product has a tracker: the root `AGENTS.md` says each product names its own.
+Create `<slug>/AGENTS.md` from `app/AGENTS.md`: change the heading, the folder, the URL prefix, the reviewers, and the status line. Keep the "Facts" rules as they are. Add a "Workflow" section when the product has a tracker: the root `AGENTS.md` says each product names its own.
 
 Copy it to `<slug>/CLAUDE.md`. The two files are identical, as at the root and in every product.
 
@@ -72,12 +72,12 @@ A product with sections uses `tabs` instead of `groups`, like CoFHE. Every page 
 
 ## 4. Add the landing-page card
 
-In `index.mdx`, add an `<a>` card inside the grid. Copy the Wallet Module card for "Coming soon", or the CoFHE card for "Live", then change:
+In `index.mdx`, add an `<a>` card inside the grid. Copy the Trading card for "Coming soon", or the CoFHE card for "Live", then change:
 
 - `href` to `/<slug>`
 - the `Icon` name
 - the title and the description
-- the badge and the link text: "Live" with "Read the docs", or "Coming soon" with "See what is coming"
+- the badge and the link text: "Live" with "Read the docs", or "Coming soon" with "See what is coming".
 
 Keep the order of `navigation.products`. Pick the grid columns so that no card is alone on its last row:
 
@@ -91,7 +91,7 @@ When the product is a document, not a product (a litepaper, a whitepaper), rewri
 ## 5. Update the shared docs
 
 - `README.md`: add the product to the product list at the top and to the "Project Structure" tree.
-- Root `AGENTS.md` and `CLAUDE.md`: add the folder to the list in the first paragraph ("Each product lives in its own folder (`cofhe/`, `wallet/`, …)"). Keep the two files identical.
+- Root `AGENTS.md` and `CLAUDE.md`: add the folder to the list in the first paragraph ("Each product lives in its own folder (`cofhe/`, `app/`, …)"). Keep the two files identical.
 
 ## 6. Add product CI, only when the product needs it
 
