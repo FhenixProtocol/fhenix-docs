@@ -1,0 +1,53 @@
+---
+title: "Fill an order"
+description: "Review the order you selected, allow the token, fill it, and reveal the new tier to get your bond back."
+icon: "right-left"
+---
+
+Fill the order you selected in the book. To open the **Fill order** dialog, select an order on the **Market** tab, then select the action button, which reads **Fill** followed by your amount, for example **Fill 500 fUSDC**.
+
+## What the dialog shows
+
+1. **Title and direction.** **Fill order**, with a tag such as **Buy fETH**.
+2. **You sell.** The amount you pay, which you can still change, and your confidential **Balance**. It reads **Insufficient balance** in red when the amount is more than you hold.
+3. **You receive.** The approximate amount you get, at the order's price.
+4. **Price.** The maker's price.
+5. **Protocol fee.** Shown only when the venue charges one: the rate and the amount. **You receive** is already after the fee.
+6. **Bond (refundable).** The ETH bond posted with the fill, with its dollar value. Select the label for an explanation of what you get back and when.
+7. **Fill outcome.** How much of your amount the order fills: **Fills in full**, a guaranteed range, **Up to** an amount, **May fill in part**, **Fills in part**, or **Size pending reveal**.
+8. **Warnings.** When the order may not fill in full, a warning explains why, and **Reduce to** lowers your amount to what it can cover. A balance warning offers **Shield more** and **Use max**.
+9. **Steps.** **01 Allow** followed by the token, **02 Fill**, and **03 Reveal**. If you already allowed the token, the steps start at **Fill**.
+10. **Main button.** Names the next action: **Allow** followed by the token, then **Fill order**.
+
+## Steps
+
+<Steps>
+  <Step title="Review the order">
+    Check **You receive**, the price, the bond, and the fill outcome.
+  </Step>
+  <Step title="Allow the token">
+    The first time you pay with a token, select **Allow** followed by the token, and confirm in your wallet. This lets confidential trading move that token. You do it once per token.
+  </Step>
+  <Step title="Fill">
+    Select **Fill order**. The app encrypts your amount, then asks you to confirm the fill in your wallet. Your payment and the maker's tokens swap in one transaction, and the bond is posted.
+  </Step>
+  <Step title="Check the result">
+    The dialog turns into **Order filled**, with **You paid**, **You received**, the share of your amount that filled, the price, the bond, and how the price compares with the market. Only you can read the amounts. **View transaction on the FHE explorer** opens the transaction.
+  </Step>
+  <Step title="Reveal to get your bond back">
+    Under **Last step · get your bond back**, a timer shows how long your exclusive window has left. Select **Reveal size tier · get** followed by your bond amount, and confirm in your wallet. When the app shows "Size tier revealed. Your bond is back.", select **Done**.
+  </Step>
+</Steps>
+
+If you can't reveal now, select **Reveal later from Activity**. The fill stays in [Activity](/app/trading/manage-orders/activity) with **Needs you** until you reveal. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+
+## If something goes wrong
+
+- **Unlock balance.** The main button reads **Unlock** followed by the token and **balance** when you have no permit. Select it and sign a permit. See [Unlock your balance](/app/trading/troubleshooting/unlock-your-balance).
+- **Cancelled in your wallet.** You rejected the request. Nothing was sent. Try again when you are ready.
+- **Fill failed** or **Couldn't allow.** The transaction did not go through. The card links to the explorer.
+- **Trading is paused.** The venue has switched off new fills for now. See [Troubleshooting](/app/trading/troubleshooting#trading-is-paused).
+
+<Warning>
+Confidential transfers are all or nothing. If your balance cannot cover the full payment, nothing is paid and nothing is released. The dialog checks your decrypted balance before you sign, but size the fill to what you can pay.
+</Warning>

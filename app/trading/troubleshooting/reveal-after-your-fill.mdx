@@ -1,0 +1,31 @@
+---
+title: "Reveal after your fill"
+description: "Complete the size tier reveal after a fill to get your bond back."
+icon: "eye"
+---
+
+**Activity** shows **Needs you**. The fill is marked **Reveal pending**, and the expanded order shows **Size tier reveal needed.** with a **Reveal size tier** button.
+
+## Why it happens
+
+Your fill settled, but the order's new size tier has not been published yet. Your bond is held until it is. This happens when you selected **Reveal later from Activity** or closed the **Fill order** dialog before the reveal.
+
+## How to fix it
+
+<Steps>
+  <Step title="Find the fill">
+    Open **Activity** and expand the order marked **Needs you**. The banner shows how long your exclusive window has left, and your bond.
+  </Step>
+  <Step title="Reveal">
+    Wait for the tier to decrypt, then select **Reveal size tier** and confirm in your wallet.
+  </Step>
+  <Step title="Check">
+    Check that the **Needs you** tag clears.
+  </Step>
+</Steps>
+
+When two or more reveals are waiting, a panel at the top of **Activity** offers **Reveal all** followed by the number of size tiers. One transaction settles them all and returns the bonds. The batch is all or nothing.
+
+<Note>
+Reveal within the exclusive window to get the whole bond back. Once the window passes, anyone can reveal for you and keep a bounty from your bond; the rest still returns to you. If someone else's reveal moved the tier past your fill, the fill shows **Bond to recover**. Your traded tokens are not affected either way.
+</Note>

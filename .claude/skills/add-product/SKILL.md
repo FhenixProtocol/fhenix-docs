@@ -72,12 +72,12 @@ A product with sections uses `tabs` instead of `groups`, like CoFHE. Every page 
 
 ## 4. Add the landing-page card
 
-In `index.mdx`, add an `<a>` card inside the grid. Copy the Trading card for "Coming soon", or the CoFHE card for "Live", then change:
+In `index.mdx`, add an `<a>` card inside the grid. Copy the CoFHE card, then change:
 
 - `href` to `/<slug>`
 - the `Icon` name
 - the title and the description
-- the badge and the link text: "Live" with "Read the docs", or "Coming soon" with "See what is coming".
+- the badge and the link text: "Live" with "Read the docs", or "Coming soon" with "See what is coming". A "Coming soon" badge is grey: `<span className="rounded-full bg-gray-100 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-300">Coming soon</span>`.
 
 Keep the order of `navigation.products`. Pick the grid columns so that no card is alone on its last row:
 
