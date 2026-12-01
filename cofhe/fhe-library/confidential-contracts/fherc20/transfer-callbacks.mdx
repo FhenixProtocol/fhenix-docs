@@ -96,7 +96,7 @@ Each step in the callback has a reason:
 Decide in encrypted form. A receiver that branches on the amount in plaintext would have to decrypt it, which it cannot do inside the callback.
 
 <Warning>
-Do not change your own balance on the token inside the callback. Every token entry point is `nonReentrant`, so a transfer from inside the callback reverts with `ReentrancyGuardReentrantCall()`. As a second check, the token compares the receiver's balance handle before and after the call. To refuse a transfer, return false and let the token refund it.
+Do not change your own balance on the token inside the callback. Every token entry point that moves a balance is `nonReentrant`, so a transfer from inside the callback reverts with `ReentrancyGuardReentrantCall()`. As a second check, the token compares the receiver's balance handle before and after the call. To refuse a transfer, return false and let the token refund it.
 </Warning>
 
 ## When does the transfer revert?
