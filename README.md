@@ -3,8 +3,7 @@
 The documentation for Fhenix products, served at [docs.fhenix.io](https://docs.fhenix.io).
 
 - **CoFHE** (`cofhe/`): the FHE coprocessor. Write Solidity contracts that compute on encrypted data. Covers Get Started, the Client SDK, the FHE library, Tutorials, and the Deep Dive.
-- **Wallet Module** (`wallet/`): live.
-- **Trading** (`trading/`): coming soon.
+- **Fhenix App** (`app/`): the wallet for confidential tokens at app.fhenix.io, with confidential trading coming soon. Replaces the former Wallet Module and Trading docs; their old URLs redirect here.
 
 ## Development
 
@@ -39,8 +38,7 @@ fhenix-docs/
 │   ├── scripts/          # CoFHE checks: versions, sample compile
 │   ├── AGENTS.md         # CoFHE facts for contributors and agents
 │   └── STYLE-cofhe.md    # CoFHE terms and diagram rules
-├── wallet/               # Wallet Module docs, served at /wallet
-├── trading/              # Trading docs, served at /trading
+├── app/                  # Fhenix App docs, served at /app
 ├── scripts/              # Shared structure linter (lint-docs.py)
 ├── styles/               # Shared Vale prose rules
 ├── STYLE.md              # Writing style guide, binding for all pages

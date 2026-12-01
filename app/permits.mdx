@@ -1,0 +1,63 @@
+---
+title: "Permits"
+description: "Create, renew, switch, and revoke the permit that lets the Fhenix App decrypt your confidential balances."
+icon: "key"
+---
+
+A permit is a signed message that proves you control your wallet, so CoFHE can decrypt your confidential balances for you. The app needs one before it can show a confidential balance, a confidential amount to send, or a decrypted result. In the CoFHE docs, a permit is called an [Access Control Permission (ACP)](/cofhe/client-sdk/guides/acps).
+
+## What a permit does and does not do
+
+- Creating or renewing a permit is a free signature. It is not a transaction and costs no gas.
+- A permit lets you read your own encrypted data. It cannot move tokens or sign transactions.
+- A permit is stored in this browser, for one account on one network. Switching to another network, another account, or another browser needs its own permit.
+- A permit expires. New permits last 1, 7, 30, or 365 days. The default is 30 days.
+
+## Where to see your permit
+
+- **The permit key** in the top bar, next to the wallet chip. Its dot is filled when your permit is active, red when it has expired, and empty when you have none. Select it to see the permit's state and expiry.
+- **The wallet menu.** Select the wallet chip to see the same permit block, together with your account, the network switch, **View on explorer**, and **Disconnect**.
+- **The Permits page.** Select **Manage permits** in either menu.
+
+When you are connected without an active permit, a banner above every page offers **Create permit**, or **Renew** for an expired one.
+
+## Create a permit
+
+<Steps>
+  <Step title="Open the dialog">
+    Select **Create permit** in the banner, the permit key, or the Permits page.
+  </Step>
+  <Step title="Read what it covers">
+    The dialog lists what stays hidden (your balances, and amounts you send and receive) and what stays visible (that a shield happened).
+  </Step>
+  <Step title="Choose how long it lasts">
+    Pick a duration under **Valid for**.
+  </Step>
+  <Step title="Sign">
+    Select **Sign permit** and sign the message in your wallet. The dialog closes and your confidential balances start decrypting. **Not now** closes the dialog without a permit.
+  </Step>
+</Steps>
+
+## Manage permits on the Permits page
+
+The Permits page lists the permits stored in this browser for the connected account. Each row shows its expiry, such as **Expires in 12 days**, and the action that fits it:
+
+| Action | When it appears | What it does |
+|---|---|---|
+| **Renew** | The permit has expired, or expires within 3 days | Asks for one signature and replaces the permit with a fresh one of the same name |
+| **Use** | You have more than one permit and this one is not active | Makes this permit the active one |
+| **Revoke** | The permit is valid | Removes the permit from this browser |
+
+**New permits last** sets the duration for the next permit you create. **Create another permit** adds a second permit, for example with a different duration.
+
+## Advanced: shared permits, allowances, and errors
+
+Open **Advanced: shared permits, allowances and errors** at the bottom of the Permits page for the tools most people never need:
+
+- **Errors & Bugs.** Recent failures, such as a decryption that timed out or a transaction that ran out of gas. Use **Retry** on a failed read, and open an error for its details.
+- **Permits.** **Manage** opens the full permit manager, where you can share a read-only view of your data with another address, and see permits shared with you.
+- **Allowance.** Who can spend your tokens. Public rows are the approvals you gave for shielding, limited by amount. Private rows are operators you allowed to move a confidential token, limited by an expiry date. **Revoke** sends a transaction that removes one. Approvals you gave to other apps are not listed.
+
+<Note>
+A permit and an allowance are unrelated. A permit lets you read encrypted data. An allowance lets a contract spend your tokens. Renewing one does not affect the other.
+</Note>

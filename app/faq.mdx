@@ -1,0 +1,39 @@
+---
+title: "Common questions"
+sidebarTitle: "FAQ"
+description: "Short answers about the Fhenix App: balances, permits, privacy, fees, and what happened to the wallet module and Genesis."
+icon: "circle-question"
+---
+
+<AccordionGroup>
+  <Accordion title="What happened to Genesis and the wallet module?">
+    The wallet that used to open as a panel inside the Genesis app is now the Fhenix App itself, at app.fhenix.io. Confidential trading, documented separately before, is part of the same app and has not launched yet. Old links to the wallet docs redirect to these pages.
+  </Accordion>
+  <Accordion title="Why is my balance shown as [*******]?">
+    The app cannot decrypt it right now: you have no active permit, or decryption is still running. A masked balance is not a zero balance. See [Troubleshooting](/app/troubleshooting).
+  </Accordion>
+  <Accordion title="Does signing a permit cost gas or move my tokens?">
+    No. A permit is a signed message, not a transaction. It lets you read your encrypted data and nothing else.
+  </Accordion>
+  <Accordion title="Is confidential the same as anonymous?">
+    No. Confidential amounts are encrypted, while addresses and the fact that a transaction happened stay public. Shield and unshield amounts are public too.
+  </Accordion>
+  <Accordion title="Which networks does the app support?">
+    Arbitrum One, the default, and Ethereum mainnet. Switch between them from the wallet menu in the top bar.
+  </Accordion>
+  <Accordion title="What do I pay in fees?">
+    The gas for each transaction, in ETH, on the network you use. The app shows an estimate before you confirm. Permits are free.
+  </Accordion>
+  <Accordion title="Why are my unshielded tokens not available yet?">
+    Unshield sends the request. Once CoFHE decrypts the amount, complete **Claim** to receive the public tokens.
+  </Accordion>
+  <Accordion title="Can someone I share a permit with send my tokens?">
+    No. A shared permit gives read-only access to your encrypted data. It does not give them your wallet's signing key.
+  </Accordion>
+  <Accordion title="Why do I need a new permit on my other computer?">
+    Permits are stored in the browser that created them, for one account on one network. Each browser, account, and network needs its own.
+  </Accordion>
+  <Accordion title="What does the app collect for analytics?">
+    On your first visit the app asks to share anonymous usage stats, such as pages opened and buttons clicked. It does not collect wallet addresses, balances, or amounts. Select **Decline** to keep the session fully private.
+  </Accordion>
+</AccordionGroup>
