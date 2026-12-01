@@ -54,7 +54,7 @@ contract FreezableToken is ERC20Confidential, Ownable {
 
 With both overrides, a frozen account cannot send or receive in either balance, cannot shield, and cannot be paid out by a claim.
 
-On a confidential mint, the hook receives `from == address(0)`. Treat the zero address as no account in your freeze check. `FreezableToken` does this already, because `frozen[address(0)]` is never set.
+On a confidential mint, the hook receives `from == address(0)`. Treat the zero address as no account in your freeze check. `FreezableToken` does this already, because `frozen[address(0)]` is false unless the owner sets it.
 
 ## Add a compliance observer
 
