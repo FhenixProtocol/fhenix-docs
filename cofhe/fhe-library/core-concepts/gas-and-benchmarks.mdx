@@ -7,14 +7,18 @@ An FHE operation costs gas onchain to request it. The encrypted math itself runs
 
 ## Gas per confidential transfer
 
-Whole transactions on the reference [FHERC20](/cofhe/fhe-library/confidential-contracts/fherc20/overview) token, with an encrypted input amount where the call takes one:
+Whole transactions on the reference [FHERC20](/cofhe/fhe-library/confidential-contracts/fherc20/overview) token from `fhenix-confidential-contracts` `1.0.0`, with an encrypted input amount where the call takes one. Measured in December 2026 against the deployed TaskManager, with Ethereum's current gas rules:
 
 | Action | Gas |
 |---|---|
-| `confidentialTransfer` to an existing holder | 421,500 |
-| `confidentialTransfer` to a new holder | 474,400 |
-| <code style={{ whiteSpace: "nowrap" }}>confidentialTransferFrom</code> by an operator | 424,800 |
+| `confidentialTransfer` to an existing holder | 464,400 |
+| `confidentialTransfer` to a new holder | 517,500 |
+| <code style={{ whiteSpace: "nowrap" }}>confidentialTransferFrom</code> by an operator | 467,700 |
 | `setOperator`, a one-time approval | 46,700 |
+
+<Note>
+Ethereum Sepolia runs the Glamsterdam upgrade since October 2026. It raises the cost of new storage, so the same transfers cost about 2.5 times more there: a `confidentialTransfer` measured about 1.1 to 1.4 million gas. Ethereum mainnet does not run Glamsterdam yet.
+</Note>
 
 ## Gas per operation
 
