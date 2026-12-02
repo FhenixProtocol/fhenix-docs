@@ -26,6 +26,7 @@ exceptions:
   - Solidity
   - Hardhat
   - Foundry
+  - Fhenix App
   - Fhenix
   - TaskManager
   - CommitmentRegistry

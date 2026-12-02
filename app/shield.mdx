@@ -1,0 +1,42 @@
+---
+title: "Shield tokens"
+description: "Turn a public token, such as USDC, into its confidential counterpart, such as fUSDC."
+icon: "shield"
+---
+
+Shielding moves an amount from your public balance into your confidential balance: USDC becomes fUSDC, ETH becomes fETH. After the shield, the amount you hold is encrypted onchain and only your permit can decrypt it. Open **Shield** in the menu, or select **Shield** on the Dashboard or in a token's details.
+
+## What the form shows
+
+1. **Shield and Unshield.** The switch at the top picks the direction. Keep **Shield** selected. To go the other way, see [Unshield and claim](/app/unshield).
+2. **You shield.** Enter an amount, or select the max control to use your whole public balance. The token picker sits on the right, with your public balance above it.
+3. **You receive.** The confidential token and amount you get, for example `100 fUSDC`.
+4. **Steps.** The progress bar for this shield: **Approve** (only when the token needs one), **Shield**, and **Done**.
+5. **Main button and footnote.** The button names the next action, such as **Approve USDC** or **Shield 100 USDC**. The line under it shows the estimated gas.
+
+## Steps
+
+<Steps>
+  <Step title="Choose the token and amount">
+    Pick the token and enter the amount. Check **You receive**.
+  </Step>
+  <Step title="Approve, if asked">
+    When the app's allowance for the token is lower than the amount, the button reads **Approve** followed by the token's symbol. The approval lets the confidential token's contract take your public tokens. Confirm it in your wallet. ETH needs no approval.
+  </Step>
+  <Step title="Shield">
+    Select **Shield** and confirm the transaction in your wallet.
+  </Step>
+  <Step title="Check the result">
+    When the transaction is mined, the app shows **Your ... is now confidential** with a link to the transaction. Select **Reveal** to decrypt your new confidential balance. Only you see it.
+  </Step>
+</Steps>
+
+<Note>
+An approval only authorizes the token transfer. It does not shield anything. If the approval went through but your tokens are still public, continue with the **Shield** step.
+</Note>
+
+## What a shield exposes
+
+The amount you shield is visible onchain, because it leaves your public balance. Your confidential balance after the shield is not. The new balance is visible to you once you have a [permit](/app/permits).
+
+On Ethereum mainnet, USDT accepts a new approval only when the existing one is zero. If you already approved some USDT and need a higher limit, your wallet asks for two approvals: one that resets the limit to zero, then the new one.
