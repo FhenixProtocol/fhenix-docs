@@ -1,0 +1,44 @@
+---
+title: "Get started"
+description: "Connect a wallet to the Fhenix App, create a permit, and shield your first tokens on Arbitrum One or Ethereum."
+icon: "rocket"
+---
+
+This page takes you from a first visit to a confidential balance you can read. You need a wallet on Arbitrum One or Ethereum mainnet that holds ETH for gas, and at least one [supported token](/app#supported-tokens).
+
+<Steps>
+  <Step title="Open the app and connect">
+    Go to [app.fhenix.io](https://app.fhenix.io) and select **Connect**. Choose MetaMask, Coinbase Wallet, Rainbow, or **Other wallets** to find a different one, and approve the connection.
+
+    You can also sign in with an email address. The app then creates a new embedded wallet for you, and that wallet starts with no ETH for gas. Send ETH to its address before you shield.
+  </Step>
+  <Step title="Check the network">
+    The wallet chip in the top bar shows your address and the network icon. Select it to see the network name and to switch between Arbitrum One and Ethereum. If your wallet is on another network, a **Wrong network** banner offers **Switch network**.
+  </Step>
+  <Step title="Create a permit">
+    A banner asks you to **Create a permit to see your confidential balances**. Select **Create permit**, choose how long it stays valid, and select **Sign permit**. Your wallet asks for a signature, not a transaction, so it costs no gas. See [Permits](/app/permits).
+  </Step>
+  <Step title="Shield a token">
+    Open **Shield**, pick a token, and enter an amount. Confirm the approval if the app asks for one, then confirm the shield. When it lands, the app shows **Your ... is now confidential**. See [Shield tokens](/app/shield).
+  </Step>
+  <Step title="Read your balance">
+    Open **Dashboard**. Each token shows its confidential balance in brackets, such as `[25]`, above its public balance. Only your permit can decrypt the bracketed amount.
+  </Step>
+</Steps>
+
+<Check>
+The Dashboard shows a dollar total under **Net worth** and a share next to **Confidential**. If it shows `[*******]` instead, your permit is missing, expired, or still decrypting.
+</Check>
+
+## Check before you sign
+
+Before you confirm anything in your wallet, check the account, the network, the token, the amount, and the recipient. Fees are paid in ETH on both networks, so a token balance alone is not enough to submit a transaction.
+
+## Where to go next
+
+| If you need to | Read |
+|---|---|
+| Understand what the Dashboard shows | [Dashboard](/app/dashboard) |
+| Turn confidential tokens back into public ones | [Unshield and claim](/app/unshield) |
+| Send tokens | [Send tokens](/app/send) |
+| Fix a hidden balance or a failed transaction | [Troubleshooting](/app/troubleshooting) |

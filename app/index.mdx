@@ -1,0 +1,97 @@
+---
+title: "Fhenix App"
+sidebarTitle: "Overview"
+description: "What the Fhenix App does, which networks and tokens it supports, and what stays public when you use it."
+icon: "wallet"
+---
+
+The Fhenix App, at [app.fhenix.io](https://app.fhenix.io), is a web wallet for confidential tokens. You connect the wallet you already use, shield public tokens into confidential ones, send them, and read balances that only you can decrypt. Read this page to understand what the app shows, what it keeps private, and which guide to open next.
+
+<Note>
+The Fhenix App runs on Arbitrum One and Ethereum mainnet. Arbitrum One is the default network.
+</Note>
+
+## What the app is for
+
+A confidential token stores your balance encrypted onchain. A standard wallet shows the public balance of a token but cannot display an encrypted one. The Fhenix App reads both, decrypts your confidential balance in your browser with a permit you sign, and gives you the actions that move value between the two.
+
+Your connected wallet stays the signer. Every transaction the app builds opens in your wallet for you to confirm.
+
+## What is in the app
+
+The menu on the left (a tab bar on phones) holds the app's pages:
+
+| Page | What you do there |
+|---|---|
+| [Dashboard](/app/dashboard) | See your net worth, each token's confidential and public balances, and your activity |
+| [Shield](/app/shield) | Turn public tokens into confidential tokens, or [unshield](/app/unshield) them back |
+| [Send](/app/send) | Transfer tokens from your confidential or public balance |
+| [Trading](/app/trading) | Marked **Soon**. Confidential trading is not live yet |
+| [Apps](/app/apps) | Open other applications built on Fhenix |
+| [Permits](/app/permits) | Create, renew, and revoke the permit that decrypts your balances |
+
+The menu also links to the Fhenix Explorer and these docs, shows whether the CoFHE network is live, and has a dark mode switch.
+
+## Supported tokens
+
+Each supported token comes as a pair: the public ERC-20 token and its confidential FHERC20 counterpart. Shielding turns the public token into the confidential one, and unshielding turns it back.
+
+| Public token | Confidential token |
+|---|---|
+| ETH | fETH |
+| USDC | fUSDC |
+| USDT (USDT0 on Arbitrum One) | fUSDT |
+| USDS | fUSDS |
+| ARB | fARB |
+| WBTC | fBTC |
+| UNI | fUNI |
+| LINK | fLINK |
+
+The token list in the app for your current network is the authoritative one. To check a token's contract addresses, open it on the Dashboard and expand **Details**.
+
+The confidential tokens follow the [FHERC20 standard](/cofhe/fhe-library/confidential-contracts/fherc20/overview), built on [CoFHE](/cofhe), the Fhenix coprocessor for encrypted computation.
+
+## What confidentiality covers
+
+Confidential is not the same as anonymous. Know what each action exposes before you use it.
+
+| Stays encrypted | Stays public |
+|---|---|
+| Your confidential balances | Your wallet address and the addresses you send to |
+| Amounts you send or receive from a confidential balance | That a transfer, shield, or unshield happened |
+| | The amount of a shield, since it leaves your public balance |
+| | The amount of an unshield, which the request carries in plain form |
+| | Your public balances and public transfers |
+
+## Three kinds of authorization
+
+The app asks you to authorize three different things. They serve different purposes, and renewing one does not repair the others.
+
+| Authorization | What it allows | Costs gas |
+|---|---|---|
+| Permit | Decrypting your confidential balances in this browser | No, it is a free signature |
+| Approval | The confidential token's contract taking your public tokens during a shield | Yes |
+| Transaction signature | The one transaction shown in your wallet | Yes |
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Get started" icon="rocket" href="/app/get-started">
+    Connect a wallet, create a permit, and shield your first tokens.
+  </Card>
+  <Card title="Dashboard" icon="chart-pie" href="/app/dashboard">
+    Read your balances, token details, and activity.
+  </Card>
+  <Card title="Shield tokens" icon="shield" href="/app/shield">
+    Turn public tokens into confidential tokens.
+  </Card>
+  <Card title="Send tokens" icon="paper-plane" href="/app/send">
+    Transfer from your confidential or public balance.
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/app/troubleshooting">
+    Hidden balances, wrong network, and failed transactions.
+  </Card>
+  <Card title="Common questions" icon="circle-question" href="/app/faq">
+    Short answers about balances, permits, and privacy.
+  </Card>
+</CardGroup>
