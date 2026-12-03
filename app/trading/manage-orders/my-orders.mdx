@@ -1,0 +1,59 @@
+---
+title: "My Orders"
+description: "Track the status, fill progress, and remaining escrow of every order you posted, and list or close your orders."
+icon: "list"
+---
+
+Track every order you posted. To open it, select **Trading** in the menu, then the **My Orders** tab.
+
+## What the screen shows
+
+1. **Open and Closed.** Switch between active orders and closed ones, with a count on each. Orders waiting for a reveal from you appear first. **Create order** sits next to the switch.
+2. **Order header.** The pair, for example **Sell fUSDC for fETH**, with the price on the right and a status tag under it:
+    - **Not listed:** escrowed, but not in the book yet.
+    - **Listed:** in the book and fillable.
+    - **Delisted:** filled to nothing and out of the book.
+    - **Expired:** past its expiry and no longer fillable.
+    - **Closed:** closed for good.
+
+    A **Size updating** tag next to the status means a fill or top-up is waiting for its reveal.
+3. **Order size and Expires.** The public tier range, and the expiry: **Never**, or a relative time such as "Expires in 6 days". Hover the expiry for the exact time.
+4. **Remaining · only you.** For listed, delisted, and expired orders: the remaining amount against everything you deposited, a bar showing the share that remains, and the percentage filled. Only you can see the amounts. Without a permit, it reads **Encrypted. Tap to reveal**.
+5. **History.** Expands the order's events. See [Order history](/app/trading/manage-orders/order-history).
+6. **Actions.** Depend on the status:
+
+| Status | Actions |
+|---|---|
+| Not listed | **List order**, **Close order** |
+| Listed | **Top up**, **Close order** |
+| Delisted | **Top up to relist**, **Close order** |
+| Expired | **Close order** |
+| Closed | None |
+
+## List an order
+
+An order you created but did not list shows **Not listed**. Select **List order**. The dialog waits for the size tier to decrypt, then **List order** reveals it and lists the order. Listing carries no bond. When the app shows "Order listed in the book.", select **Done**.
+
+## Close an order
+
+Select **Close order**, then **Close order** again in the dialog, or **Keep order** to cancel. Closing is permanent: the order leaves the book, and your remaining escrow returns to your wallet. Takers can still recover their own fill bonds. When the app shows "Order closed. Escrow returned.", select **Done**.
+
+## Banners on an order
+
+- **Expired:** "This order can no longer be filled." Your escrow stays in the order until you close it.
+- **Size tier reveal needed.** A fill or top-up is waiting for its reveal. See [Reveal for a taker](/app/trading/troubleshooting/reveal-for-a-taker).
+- **Claim leftover escrow:** on a closed order whose escrow did not fully return. Select it to retry the transfer to your wallet.
+
+## Steps
+
+<Steps>
+  <Step title="Check the order">
+    Find the order and check its status and fill progress.
+  </Step>
+  <Step title="List or top up if needed">
+    List a **Not listed** order. [Top up](/app/trading/manage-orders/top-up-an-order) to add size, or to relist a delisted order.
+  </Step>
+  <Step title="Close when done">
+    Close the order to recover the remaining escrow.
+  </Step>
+</Steps>

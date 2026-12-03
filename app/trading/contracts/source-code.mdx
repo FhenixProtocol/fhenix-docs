@@ -1,0 +1,24 @@
+---
+title: "Source code"
+description: "The confidential trading smart contract on GitHub, with its tests and design reference."
+icon: "code"
+---
+
+The confidential trading contract, `ConfidentialOTC`, is open source under the MIT license, in [FhenixProtocol/confidential-trading](https://github.com/FhenixProtocol/confidential-trading) on GitHub.
+
+## What the repository holds
+
+| Path | What it holds |
+|---|---|
+| `contracts/OTC/ConfidentialOTC.sol` | The trading contract: orders, escrow, fills, size tier reveals, bonds, and the protocol fee |
+| `contracts/interfaces/` | The interfaces it calls: `IFHERC20`, `IERC7984`, and `AggregatorV3Interface` for price feeds |
+| `contracts/FHERC20/`, `contracts/utils/` | The FHERC20 token the tests trade against |
+| `test/ConfidentialOTC.test.ts` | The Hardhat test suite, run against CoFHE mocks |
+| `docs/OTC_REFERENCE.md` | The design reference: roles, order lifecycle, bonds and bounties, pricing, size tiers, and security properties |
+
+The repository README explains how to install the dependencies and run the tests.
+
+## Read more
+
+- [How confidential trading works](/app/trading): the public and private parts of an order, size tiers, the two-transaction design, and the fill bond.
+- [FHERC20](/cofhe/fhe-library/confidential-contracts/fherc20/overview): the confidential token standard the contract trades.
