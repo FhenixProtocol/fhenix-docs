@@ -6,7 +6,7 @@ This script asserts two things:
 
   --docs   every version pinned anywhere in the docs matches that page, and so
            do the package pins in the sample-compile workflow
-  --npm    the compatibility page itself matches what is published on npm
+  --npm    the compatibility page matches npm, including deliberate compatibility pins
 
 The two run separately on purpose. The docs check is offline and runs on every
 pull request. The npm check needs the network and only tells you the world moved,
@@ -45,6 +45,11 @@ WORKFLOW_PINS = {
     "COFHE_CONTRACTS_VERSION": "@fhenixprotocol/cofhe-contracts",
     "CONFIDENTIAL_CONTRACTS_VERSION": "fhenix-confidential-contracts",
 }
+
+
+# The 1.0.1 mocks and Foundry plugin and the 1.0.0 confidential contracts pin
+# this exact version. Revisit this entry when their dependencies change.
+NPM_COMPATIBILITY_PINS = {"@fhenixprotocol/cofhe-contracts": "1.0.0"}
 
 
 def truth_table(path: Path = TRUTH):
@@ -151,6 +156,13 @@ def main(argv):
                 print(f"error [not-published] {pkg} is not published under that name")
                 stale.append((pkg, documented, "missing"))
             elif semver(latest) > semver(documented):
+                if NPM_COMPATIBILITY_PINS.get(pkg) == documented:
+                    if npm_latest(f"{pkg}@{documented}") == documented:
+                        print(f"info [compatibility-pin] {pkg}: docs pin {documented}, npm has {latest}")
+                        continue
+                    print(f"error [not-published] {pkg}@{documented} is required by the compatibility pin")
+                    stale.append((pkg, documented, "missing"))
+                    continue
                 print(f"error [behind-npm] {pkg}: docs say {documented}, npm has {latest}")
                 stale.append((pkg, documented, latest))
             elif semver(latest) < semver(documented):
