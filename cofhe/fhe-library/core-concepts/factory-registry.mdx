@@ -43,7 +43,7 @@ Each network has its own registry. Pass its address to your factory, as the samp
 
 ## The registry interface
 
-The package ships the interface as `IFactoryRegistry.sol`. Approving a factory is a Fhenix-only function, so it is not part of it.
+The contracts package ships this interface as `IFactoryRegistry.sol` from version 1.0.4. The mock contracts that tests use do not compile against 1.0.4 yet, so these docs stay on the version in the [compatibility table](/cofhe/get-started/introduction/compatibility), and you copy the interface into your project. Your factory needs only `register` and `unregister`. Approving a factory is a Fhenix-only function, so it is not part of the interface.
 
 ```solidity IFactoryRegistry.sol
 interface IFactoryRegistry {
@@ -88,8 +88,12 @@ This factory computes the CREATE2 address of the vault, registers it, and then d
 pragma solidity ^0.8.25;
 
 import "@fhenixprotocol/cofhe-contracts/FHE.sol";
-import {IFactoryRegistry} from "@fhenixprotocol/cofhe-contracts/IFactoryRegistry.sol";
 import {Create2} from "@openzeppelin/contracts/utils/Create2.sol";
+
+interface IFactoryRegistry {
+    function register(address[] calldata children) external;
+    function unregister(address target) external;
+}
 
 contract Vault {
     address public immutable token;
