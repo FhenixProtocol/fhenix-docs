@@ -1,0 +1,30 @@
+---
+title: "Reveal for a taker"
+description: "Update the tier of an order when the taker did not reveal, and collect the bounty from their bond."
+icon: "hand-holding-dollar"
+---
+
+One of your orders in **My Orders** shows **Size updating** next to its status, with a **Size tier reveal needed.** banner. On the **Market** tab, an order row can show **Reveal, earn** followed by an amount of ETH.
+
+## Why it happens
+
+A taker filled the order and has not revealed its new tier, so the book still shows the old one.
+
+During the taker's exclusive window, only they can reveal. The banner says "The account that filled this reveals first" and shows when the window closes. The reveal button stays disabled.
+
+After the window, anyone can reveal and keep a bounty from the taker's bond. **My Orders** then shows **Needs you**.
+
+## How to fix it
+
+<Steps>
+  <Step title="Reveal">
+    On your order in **My Orders**, select **Reveal size tier for them**. On the **Market** tab, select **Reveal, earn** on the row, then **Reveal and earn** in the **Reveal for a bounty** dialog.
+  </Step>
+  <Step title="Collect the bounty">
+    Confirm in your wallet. You pay gas and receive the bounty from the taker's bond in the same transaction.
+  </Step>
+</Steps>
+
+<Note>
+This is optional. Anyone can complete the reveal, and nothing moves from your escrow.
+</Note>

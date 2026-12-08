@@ -1,0 +1,46 @@
+---
+title: "Send tokens"
+description: "Transfer a token from your confidential balance, with the amount encrypted, or from your public balance."
+icon: "paper-plane"
+---
+
+The Send page transfers a token to another address, from either of your two balances. A confidential send keeps the amount encrypted. A public send is an ordinary token transfer. Open **Send** in the menu, or select **Send** in a token's details.
+
+## Choose the balance to send from
+
+| | Confidential | Public |
+|---|---|---|
+| Sends | The confidential token, such as fUSDC | The public token, such as USDC |
+| Amount onchain | Encrypted. Only you and the recipient can read it | Visible to anyone |
+| Recipient gets it in | Their confidential balance | Their public balance |
+| Visible onchain | Your address, the recipient's address, and that a transfer happened | Everything, including the amount |
+
+A confidential send needs an active [permit](/app/permits), because the app must decrypt your confidential balance to check the amount. Without one, the form shows **Create a permit to use your confidential balance**.
+
+## Steps
+
+<Steps>
+  <Step title="Enter the recipient">
+    Under **To**, type or paste an EVM address or an ENS name. **Paste** fills the field from your clipboard. The scan button reads a QR code with your camera. A scanned payment request can also fill the token and the amount. The app resolves ENS names on Ethereum mainnet and shows the address it found under the field.
+  </Step>
+  <Step title="Choose the balance and amount">
+    Under **Amount**, select **Confidential** or **Public**. Pick the token and enter the amount. The line under the form says what the recipient receives and who can read the amount.
+  </Step>
+  <Step title="Review">
+    Select **Review transaction**. The review lists **From**, **Balance**, **To**, **Amount**, **Network**, and **Est. gas**, and says what stays visible onchain. Check the recipient address, especially both ends of it.
+  </Step>
+  <Step title="Confirm">
+    Select **Confirm in wallet** and confirm the transaction in your wallet. When it is mined, the app shows **Sent confidentially** or **Sent** with a link to the transaction.
+  </Step>
+</Steps>
+
+If your confidential balance is too low for the amount but you hold the public token, the form shows how much you have publicly and links to the Shield page.
+
+## When a send does not confirm
+
+- **The transfer failed onchain and nothing was sent.** The transaction reverted. The form resets, and no tokens left your balance. The gas for the failed transaction is still spent.
+- **The transfer was sent but is not confirmed yet.** The app did not get a receipt. Open the transaction link and check its state before you send again, or you may pay twice.
+
+<Note>
+A confidential send protects the amount, not the parties. Both addresses and the time of the transfer stay public.
+</Note>

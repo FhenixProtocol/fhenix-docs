@@ -1,0 +1,38 @@
+---
+title: "Activity"
+description: "Review the fills you made as a taker, with amounts decrypted for you, and complete pending reveals."
+icon: "wave-pulse"
+---
+
+Review the fills you made as a taker. To open it, select **Trading** in the menu, then the **Activity** tab.
+
+## What the screen shows
+
+1. **Filled orders.** The orders you filled, with a count beside the heading. Orders waiting for a reveal from you appear first. Select an order to expand or collapse it.
+    1. **Summary row.** The token you paid and the token you received, the price, the number of fills, and when you last filled it. A **Needs you** tag means you can reveal now. **Size updating** means a reveal is waiting on someone else.
+    2. **Price.** The order's exchange rate and its units, for example fUSDC per fETH.
+    3. **Order size.** The order's public tier range, not the amount you filled.
+    4. **Maker.** The address of the maker who posted the order.
+    5. **Expires.** The order's expiry, or **Never**.
+    6. **Your fills.** Each fill you made on the order, with **You paid** and **You received** decrypted for you, and **View tx**. A **Reveal pending** tag marks a fill waiting for its reveal.
+2. **Browse the market.** Returns you to the **Market** tab.
+3. **Reveal all.** When two or more reveals are waiting, a panel above the list settles them in one transaction. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+4. **Empty state.** "Nothing filled yet." until you fill an order, with a shortcut back to the market.
+
+## Steps
+
+<Steps>
+  <Step title="Open Activity">
+    Open **Activity** after a fill.
+  </Step>
+  <Step title="Confirm the fill">
+    Expand the order to check what you paid and received.
+  </Step>
+  <Step title="Complete any reveal">
+    If the order shows **Needs you**, reveal its size tier to get your bond back. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+  </Step>
+</Steps>
+
+## Trading in the app's activity
+
+Every trading transaction also appears in the [Dashboard](/app/dashboard) activity, with a title that starts with **Trading ·**, such as **Trading · Fill order** or **Trading · Create order**. These rows appear under the **All** filter.

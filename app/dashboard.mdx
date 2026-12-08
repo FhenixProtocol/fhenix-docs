@@ -1,0 +1,54 @@
+---
+title: "Dashboard"
+description: "Read your net worth, each token's confidential and public balances, token details, and your recent activity."
+icon: "chart-pie"
+---
+
+The Dashboard is the app's home page. It shows what your wallet holds on the current network, how much of it is confidential, and what you did recently. Open it from **Dashboard** in the menu.
+
+## How to read the summary
+
+The top card adds up every supported token you hold:
+
+- **Net worth.** The dollar value of your public and confidential balances together, with the number of assets you hold and the network name under it.
+- **Confidential** and **Public.** The dollar value on each side, and its share of the total. The bar under them draws the same split.
+- **Shield.** Opens the [Shield](/app/shield) page. Before you connect, this button reads **Connect wallet**.
+
+Net worth appears only once every confidential balance you hold has been decrypted. Until then it shows `$[*******]`. A token with no price counts as $0 in the total.
+
+## How to read the token list
+
+The **Tokens** tab lists every supported token on the network, highest value first. Each row shows:
+
+| Column | What it shows |
+|---|---|
+| Asset | The public token's symbol and name |
+| Total | Your confidential and public balances added together, and their dollar value |
+| Balances | The confidential balance (for example `[25] fUSDC`) above the public balance (`100 USDC`) |
+| Ratio | How the holding splits between confidential and public, on wider screens |
+
+Confidential amounts always appear in brackets. Tokens you do not hold are folded away under **Show tokens with 0 balance**. A **Claimable** tag on a row means an [unshield](/app/unshield) of that token is waiting for you to claim it.
+
+<Note>
+`[*******]` means the app cannot decrypt that balance right now: you have no active permit, or decryption is still running. It does not mean the balance is zero. When the permit is missing or expired, a **Create permit** or **Renew permit** link appears next to the tabs.
+</Note>
+
+## Token details
+
+Select a row to open that token's details:
+
+1. **Total.** The combined dollar value.
+2. **Confidential.** The confidential balance and its state: **Create a permit to read it**, **Decrypting with your permit...**, or **Decrypted with your permit**.
+3. **Public.** The public balance and its dollar value.
+4. **Split bar.** The confidential and public shares by amount.
+5. **Shield**, **Send**, and **Trade.** Open the Shield or Send page with this token selected. **Trade** opens [Trading](/app/trade).
+6. **Unclaimed.** Any unshield of this token you have not claimed yet, with a **Claim** button.
+7. **Details.** The public token (ERC-20) and confidential token (FHERC20) contracts, each with a copy button and a link to the block explorer.
+
+## Activity
+
+The **Activity** tab lists your shields, unshields, and transfers, newest first and grouped by day. Use the **All**, **Shield**, **Unshield**, and **Send** filters to narrow the list, and **Show more** to load older entries. An entry that is not confirmed yet, or that failed, shows its status next to it. Each entry links to its transaction on the block explorer. Trading transactions appear too, with titles that start with **Trading ·**, under **All** only.
+
+<Warning>
+Activity lists only transactions made from this browser on the current network. A transaction sent from another device, or from another app, does not appear here. Check your wallet or the block explorer before you repeat a transaction that seems to be missing.
+</Warning>

@@ -1,0 +1,54 @@
+---
+title: "Unshield and claim"
+description: "Turn a confidential token back into its public token, in three stages: Unshield, Decrypt, and Claim."
+icon: "lock-open"
+---
+
+Unshielding moves an amount from your confidential balance back to your public balance: fUSDC becomes USDC. It takes two transactions with a wait between them, so the amount reaches your public balance only after you claim it. Open **Shield** in the menu and switch to **Unshield**.
+
+## Why unshielding takes two transactions
+
+The token contract cannot read its own encrypted balances. When you unshield, CoFHE decrypts the requested amount offchain, and the claim transaction carries the decrypted result back to the contract. The steps bar shows the three stages:
+
+| Stage | What happens |
+|---|---|
+| **Unshield** | You send the request. The amount leaves your confidential balance |
+| **Decrypt** | CoFHE decrypts the amount. The bar reads **Request confirming**, then **Ready** |
+| **Claim** | You send the claim, and the public tokens arrive in your wallet |
+
+## Steps
+
+<Steps>
+  <Step title="Enter the amount">
+    Select **Unshield**, pick the confidential token, and enter an amount up to your confidential balance. You need an active [permit](/app/permits) to see that balance. **You receive** shows the public token and amount.
+  </Step>
+  <Step title="Send the request">
+    Select **Unshield** and confirm the transaction in your wallet.
+  </Step>
+  <Step title="Wait for the decryption">
+    The button reads **Unshielding** while CoFHE decrypts the amount. You can leave the page. The claim waits for you.
+  </Step>
+  <Step title="Claim">
+    When the button reads **Claim** followed by the amount, select it and confirm in your wallet. The app shows **... is back in your wallet** with a link to the transaction.
+  </Step>
+</Steps>
+
+<Warning>
+A confirmed unshield request is not the end of the flow. The tokens are not in your public balance until you complete **Claim**.
+</Warning>
+
+If you open another page of the app while an unshield of this visit is unfinished, the app asks **Don't leave yet**. Select **Claim** to finish now, or **Later** to go. Leaving loses nothing.
+
+## Claim an unshield later
+
+An unshield you have not claimed stays claimable. You find it in three places:
+
+- Under the Shield form, in the **Unclaimed** section, for every token.
+- In the token's details on the Dashboard, in its **Unclaimed** section.
+- On the Dashboard's token list, as a **Claimable** tag on the token's row.
+
+Each **Unclaimed** row adds up all of that token's unclaimed unshields. Its **Claim** button claims them together.
+
+## What an unshield exposes
+
+The amount you unshield is public from the start: the request transaction carries it in plain form, and the claim pays it into your public balance. Your remaining confidential balance stays encrypted.

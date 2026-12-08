@@ -1,0 +1,50 @@
+---
+title: "Market"
+description: "Pick a pair, enter an amount, and see which orders could fill it."
+icon: "store"
+---
+
+Pick a pair, enter an amount, and see which orders could fill it. To open it, select **Trading** in the menu. **Market** is the first tab.
+
+## What the screen shows
+
+1. **Market, My Orders, and Activity.** The tabs of Trading. **My Orders** shows how many orders you have posted, closed ones included. A **Needs you** tag marks a tab with a reveal waiting for you.
+2. **How it works.** Opens the in-app explainer and FAQ. See [Help in the app](/app/trading/in-app-help).
+3. **Trade panel.** Where you set what you want to trade.
+    1. **Sell.** Enter the amount you want to pay and choose the token. **Balance** shows your confidential balance in brackets, and the line under the amount shows its dollar value.
+    2. **Swap.** The arrow button between the boxes switches the sell and buy tokens.
+    3. **Buy.** Choose the token you want to receive. Until you pick one, the button reads **Select token**. **Clear** removes the buy token, so you see every market for the token you sell. The amount here is read-only: grey while it previews the best match, solid once you select an order. The box reads **Buy at most** when the order may not cover your whole amount.
+    4. **Match summary.** One line above the button that says how many orders can fill your amount, for example "2 orders can fill all of 500 fUSDC, best price first."
+    5. **Selected order.** The price and tier of the order you picked.
+    6. **Action button.** Its label tells you what is missing: **Select a token to buy**, **Enter an amount**, or **Select an order to fill**. Once you select an order, it reads **Fill** followed by your amount, and opens the [Fill order](/app/trading/find-and-fill/fill-an-order) dialog.
+4. **Right panel.** Changes as you go:
+    - **Markets for** your sell token, before you pick a buy token. Each row is a token you can buy, with its order count, tier range, best price, and distance from the market price. Select a row to pick that token.
+    - **Pair summary**, once you pick a buy token. It shows **Open orders**, **Best price** against the market, and the market price. **View all open orders** lists every order on the pair without an amount.
+    - The [order book](/app/trading/find-and-fill/order-book), once you enter an amount.
+
+If nobody has posted an order for the pair, the panel says so and offers **Create order**, and the action button reads **No orders for this pair**.
+
+## On smaller screens
+
+Below desktop width, the right panel moves under the trade panel. A **View orders** link under the match summary scrolls to the list. When you scroll past the trade panel, a bar at the bottom keeps your amount and the action button in view. Selecting an order opens a sheet at the bottom with **You pay**, **You receive**, and the action button.
+
+## Steps
+
+<Steps>
+  <Step title="Choose the token to sell">
+    Pick the token you pay with in **Sell**. If you hold it only in public form, select **Open wallet** to shield it first.
+  </Step>
+  <Step title="Choose the token to buy">
+    Pick a row under **Markets for**, or use the token button in **Buy**.
+  </Step>
+  <Step title="Enter the amount">
+    Enter the amount to sell, then read the match summary.
+  </Step>
+  <Step title="Pick an order">
+    Compare the orders in the book and select one.
+  </Step>
+</Steps>
+
+<Note>
+Balances and amounts in brackets are confidential values decrypted locally for you. Other users see only tiers. Without a permit they show as `[*******]`: select one to create a permit.
+</Note>

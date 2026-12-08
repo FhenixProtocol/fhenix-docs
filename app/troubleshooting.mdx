@@ -1,0 +1,53 @@
+---
+title: "Troubleshooting"
+description: "Fix hidden balances, a wrong network, failed decryptions, unclaimed unshields, and transactions that did not confirm in the Fhenix App."
+icon: "wrench"
+---
+
+Most problems in the Fhenix App come from three causes: no active permit, the wallet on the wrong network, or too little ETH for gas. Find your symptom below.
+
+## My confidential balance shows `[*******]`
+
+The app cannot decrypt that balance right now. It does not mean the balance is zero.
+
+1. Check the permit key in the top bar. An empty dot means you have no permit, and a red dot means it expired.
+2. Select **Create permit** or **Renew** in the banner, and sign the message. See [Permits](/app/permits).
+3. If you have an active permit, wait a few seconds. **Decrypting with your permit...** means decryption is still running.
+
+Permits are stored per browser, account, and network. After you switch any of the three, you need a permit for the new combination.
+
+## A Wrong network banner appears
+
+Your wallet is on a network the app does not serve, so balances cannot be read. Select **Switch network** and approve the switch in your wallet.
+
+If the banner says your wallet did not give the app access to the network, the switch cannot happen from the app. Connect a different wallet, or switch the network inside your wallet app.
+
+## A balance or decryption failed
+
+Open **Permits**, then **Advanced: shared permits, allowances and errors**. The **Errors & Bugs** list names each failed read or transaction and its cause, such as **Time out** or **Not enough gas**.
+
+- **Time out** or a failed read: select **Retry**.
+- An expired or missing permit: renew or create it.
+- **Not enough gas**: add ETH to your wallet on the current network, then try again.
+
+A failed read does not mean funds were lost. It only means the app could not display the value.
+
+## My approval went through but my tokens are still public
+
+Approval and shield are separate transactions. After the approval confirms, the button changes to **Shield**. Select it and confirm the second transaction. See [Shield tokens](/app/shield).
+
+## My unshielded tokens are not in my wallet
+
+An unshield finishes only after you claim it. Look for the **Unclaimed** section under the Shield form, or a **Claimable** tag on the Dashboard, and select **Claim**. If the button reads **Unshielding**, CoFHE is still decrypting the amount. See [Unshield and claim](/app/unshield).
+
+## A send did not confirm
+
+If the app says **The transfer was sent but is not confirmed yet**, open the transaction link and check it on the block explorer before you send again. If it says **The transfer failed onchain and nothing was sent**, no tokens moved and you can send again.
+
+## A transaction is missing from Activity
+
+Activity lists only transactions made from this browser on the current network. Check your wallet's history or the block explorer for the rest.
+
+## My email wallet cannot pay for gas
+
+Signing in with email creates a new embedded wallet with no ETH. Copy its address from the wallet menu and send ETH to it on the network you use.

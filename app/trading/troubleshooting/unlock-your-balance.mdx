@@ -1,0 +1,31 @@
+---
+title: "Unlock your balance"
+description: "Fix masked balances and the Unlock balance button by signing a permit."
+icon: "lock-open"
+---
+
+Balances and amounts appear masked as `[*******]`. The **Fill order**, **Create order**, or **Top up** dialog says "Create a permit to check this against your balance". Its main button reads **Unlock** followed by the token and **balance**, for example **Unlock fUSDC balance**. In **Activity**, **You paid** and **You received** are masked too, and in **My Orders** the remaining amount reads **Encrypted. Tap to reveal**.
+
+## Why it happens
+
+There is no active permit for this wallet on this network, or it has expired. Your balance is encrypted, so the app cannot check an amount against it until it can decrypt it for you.
+
+## How to fix it
+
+<Steps>
+  <Step title="Start the unlock">
+    Select **Unlock balance** or a masked value. You can also open the wallet menu and select **Create permit**.
+  </Step>
+  <Step title="Sign the permit">
+    In the **Create a permit** dialog, select **Sign permit** and sign the request in your wallet. This is a signature, not a transaction: no tokens move and it costs no gas.
+  </Step>
+  <Step title="Continue">
+    Wait for balances to load, then continue.
+  </Step>
+</Steps>
+
+If a value shows in red with "Could not decrypt", your permit may be invalid. Open the [Permits](/app/permits) page to renew or replace it.
+
+<Note>
+A masked amount is not a zero balance. It means the app cannot display it yet.
+</Note>
