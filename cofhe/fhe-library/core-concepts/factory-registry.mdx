@@ -29,6 +29,18 @@ Your contracts never call the registry to use FHE. They call `FHE.sol` as usual,
   </Step>
 </Steps>
 
+## Registry addresses
+
+Each network has its own registry. Pass its address to your factory, as the sample below does in its constructor, rather than hardcoding it.
+
+| Network | Chain ID | FactoryRegistry |
+| --- | --- | --- |
+| Ethereum | 1 | <code style={{ whiteSpace: "nowrap" }}>0x8Fa20582bB6D3FEc12f1424E5503Ef4C84b31534</code> |
+| Arbitrum One | 42161 | <code style={{ whiteSpace: "nowrap" }}>0xB40A1B93476D632251784608D9c4D767181465ac</code> |
+| Sepolia | 11155111 | <code style={{ whiteSpace: "nowrap" }}>0x83D1B1B3C81863A488EB725dAadbeCC417A2ec76</code> |
+| Arbitrum Sepolia | 421614 | <code style={{ whiteSpace: "nowrap" }}>0x4697Bf4C0381f9B14B259eE9Ad69bDE3De0314b3</code> |
+| Base Sepolia | 84532 | <code style={{ whiteSpace: "nowrap" }}>0x1B8653bdb2b6FF801F52D322b50dBef77463744a</code> |
+
 ## The registry interface
 
 The package ships the interface as `IFactoryRegistry.sol`. Approving a factory is a Fhenix-only function, so it is not part of it.
