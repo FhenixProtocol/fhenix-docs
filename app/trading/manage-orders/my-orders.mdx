@@ -6,9 +6,13 @@ icon: "list"
 
 Track every order you posted. To open it, select **Trading** in the menu, then the **My Orders** tab.
 
+<Frame>
+  <img src="/app/trading/images/my-orders.png" alt="My Orders with Open 3 and Closed 3: a listed order selling cUSDC for fUSD at 1.000, size bucket $100 - $1K, no expiry, 0% filled with the remaining amount decrypted, and the History, Top up, and Close order buttons" />
+</Frame>
+
 ## What the screen shows
 
-1. **Open and Closed.** Switch between active orders and closed ones, with a count on each. Orders waiting for a reveal from you appear first. **Create order** sits next to the switch.
+1. **Open and Closed.** Switch between active orders and finished ones, with a count on each. **Closed** holds orders you closed and orders that filled completely. Orders waiting for a reveal from you appear first. **Create order** sits next to the switch.
 2. **Order header.** The pair, for example **Sell fUSDC for fETH**, with the price on the right and a status tag under it:
     - **Not listed:** escrowed, but not in the book yet.
     - **Listed:** in the book and fillable.
@@ -17,8 +21,8 @@ Track every order you posted. To open it, select **Trading** in the menu, then t
     - **Closed:** closed for good.
 
     A **Size updating** tag next to the status means a fill or top-up is waiting for its reveal.
-3. **Order size and Expires.** The public tier range, and the expiry: **Never**, or a relative time such as "Expires in 6 days". Hover the expiry for the exact time.
-4. **Remaining · only you.** For listed, delisted, and expired orders: the remaining amount against everything you deposited, a bar showing the share that remains, and the percentage filled. Only you can see the amounts. Without a permit, it reads **Encrypted. Tap to reveal**.
+3. **Order size and Expires.** The public size bucket range, and the expiry: **Never**, or a relative time such as "Expires in 6 days". Hover the expiry for the exact time.
+4. **Remaining · only you.** For listed, delisted, and expired orders: the remaining amount against everything you deposited, a bar showing the share that remains, the percentage filled, and the remaining value in dollars. Only you can see the amounts. Without an ACP, it reads **Encrypted. Tap to reveal**.
 5. **History.** Expands the order's events. See [Order history](/app/trading/manage-orders/order-history).
 6. **Actions.** Depend on the status:
 
@@ -32,17 +36,17 @@ Track every order you posted. To open it, select **Trading** in the menu, then t
 
 ## List an order
 
-An order you created but did not list shows **Not listed**. Select **List order**. The dialog waits for the size tier to decrypt, then **List order** reveals it and lists the order. Listing carries no bond. When the app shows "Order listed in the book.", select **Done**.
+An order you created but did not list shows **Not listed**. Select **List order**. The dialog waits for the size bucket to decrypt, then **List order** reveals it and lists the order. Listing carries no bond. When the app shows "Order listed in the book.", select **Done**.
 
 ## Close an order
 
-Select **Close order**, then **Close order** again in the dialog, or **Keep order** to cancel. Closing is permanent: the order leaves the book, and your remaining escrow returns to your wallet. Takers can still recover their own fill bonds. When the app shows "Order closed. Escrow returned.", select **Done**.
+Select **Close order**. The dialog says your remaining tokens go back to your wallet, and that closing is permanent: the order leaves the book. Select **Close order** again to confirm, or **Keep order** to cancel. When the app says the tokens are back in your wallet, select **Done**.
 
 ## Banners on an order
 
-- **Expired:** "This order can no longer be filled." Your escrow stays in the order until you close it.
-- **Size tier reveal needed.** A fill or top-up is waiting for its reveal. See [Reveal for a taker](/app/trading/troubleshooting/reveal-for-a-taker).
-- **Claim leftover escrow:** on a closed order whose escrow did not fully return. Select it to retry the transfer to your wallet.
+- **This order can no longer be filled.** The order expired. Your escrow stays in it until you close it.
+- **Size bucket reveal needed.** A fill or top-up is waiting for its reveal. See [Reveal for a taker](/app/trading/troubleshooting/reveal-for-a-taker).
+- **Escrow was left behind when this order closed.** The return transfer did not complete. Select **Claim leftover escrow** to retry it.
 
 ## Steps
 

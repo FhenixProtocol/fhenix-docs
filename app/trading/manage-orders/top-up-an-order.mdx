@@ -1,19 +1,22 @@
 ---
 title: "Top up an order"
-description: "Add size to an existing order without changing its price, or relist a delisted order, then reveal the new tier."
+description: "Add size to an existing order without changing its price, or relist a delisted order, then reveal the new size bucket."
 icon: "circle-plus"
 ---
 
-Add size to an existing order without changing its price. To open the dialog, select **Top up** on a listed order in **My Orders**. On a delisted order, the button and the dialog read **Top up to relist**: the top-up puts the order back in the book.
+Add size to an existing order without changing its price. To open the **Top up order** dialog, select **Top up** on a listed order in **My Orders**. On a delisted order, the button and the dialog read **Top up to relist**: the top-up puts the order back in the book.
+
+<Frame>
+  <img src="/app/trading/images/top-up.png" alt="The Top up order dialog for a fUSD / cUSDC order: Amount to add, the price, the order size now and after the top-up, no expiry, steps 01 Allow done and 02 Deposit current, and the Deposit fUSD button" />
+</Frame>
 
 ## What the dialog shows
 
 1. **Amount to add.** The extra amount to escrow, with your confidential **Balance**. The token is fixed to the order's token.
-2. **Order facts.** **Price**, **Order size now**, **After top-up** (the tier the book will show after the reveal), and **Expires**.
-3. **What the book shows.** Only the new tier, once revealed. The amount stays encrypted.
-4. **No bond.** Top-ups take two transactions, neither with a bond.
-5. **Steps.** **01 Set operator**, **02 Deposit**, and **03 Reveal tier**.
-6. **Main button.** Names the next action: **Set operator for** followed by the token if needed, then **Deposit** followed by the token, then **Reveal size tier**.
+2. **Order facts.** **Price**, **Order size now**, **After top-up** (the size bucket the book will show after the reveal), and **Expires**.
+3. **What the book shows.** Only the new size bucket, once revealed. The amount stays encrypted.
+4. **Steps.** **01 Allow**, **02 Deposit**, and **03 Reveal bucket**. If you already allowed this token, step 01 shows as done.
+5. **Main button.** Names the next action: **Allow** followed by the token if needed, then **Deposit** followed by the token, then **Reveal size bucket**.
 
 ## Steps
 
@@ -24,11 +27,11 @@ Add size to an existing order without changing its price. To open the dialog, se
   <Step title="Deposit">
     Select **Deposit** followed by the token, and confirm in your wallet. The extra tokens move into escrow.
   </Step>
-  <Step title="Reveal the tier">
-    Wait for the new tier to decrypt, then select **Reveal size tier** and confirm in your wallet. The app shows "Top-up revealed. Book updated.", or "Order relisted in the book." Select **Done**.
+  <Step title="Reveal the size bucket">
+    Wait for the new size bucket to decrypt, then select **Reveal size bucket** and confirm in your wallet. The app shows "Top-up revealed. Book updated.", or "Order relisted in the book." Select **Done**.
   </Step>
 </Steps>
 
 <Note>
-Between the deposit and the reveal, the book shows the old tier, so reveal right away. Expired orders can't be topped up: close them instead.
+Between the deposit and the reveal, the book shows the old size bucket, so reveal right away. Top-ups carry no bond. Expired orders can't be topped up: close them instead.
 </Note>
