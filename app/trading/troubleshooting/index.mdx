@@ -4,7 +4,7 @@ description: "Fix masked balances, pending reveals, unlisted orders, and fills t
 icon: "wrench"
 ---
 
-Most issues come from a missing permit, a reveal that has not been completed, or the all-or-nothing rule for confidential transfers. A **Needs you** tag on the **My Orders** or **Activity** tab marks anything waiting for you. On a phone, the tag is a small amber square.
+Most issues come from a missing ACP (Access Control Permit), a reveal that has not been completed, or the all-or-nothing rule for confidential transfers. A **Needs you** tag on the **My Orders** or **Activity** tab marks anything waiting for you. On a phone, the tag is a small amber square.
 
 <CardGroup cols={2}>
   <Card title="Unlock your balance" icon="lock-open" href="/app/trading/troubleshooting/unlock-your-balance">
@@ -20,7 +20,7 @@ Most issues come from a missing permit, a reveal that has not been completed, or
 
 ## Your new order is not in the book
 
-The order was created and escrowed but not listed, so it shows **Not listed**. An order is not visible or fillable until a reveal lists its tier.
+The order was created and escrowed but not listed, so it shows **Not listed**. An order is not visible or fillable until a reveal lists its size bucket.
 
 Open **My Orders**, find the order, and select **List order**. Listing carries no bond.
 
@@ -32,9 +32,9 @@ Check your decrypted balance, lower the amount, and fill again.
 
 ## The order does not cover your whole amount
 
-The row's edge is amber or red, and the **Fill outcome** in the **Fill order** dialog is not **Fills in full**. The order's remaining size may be smaller than your amount.
+The row's edge is amber or red. In the **Fill order** dialog, **Buy** shows a range or **Up to** an amount, and your **Sell** amount may be struck through with the most the order can fill. The order's remaining size may be smaller than your amount.
 
-Fill it anyway and pay only for the part that fills, select **Reduce to** to match what it can cover, or pick a green row instead.
+Fill it anyway and pay only for the part that fills, enter a smaller amount on the Market, or pick a green row instead.
 
 ## You do not have enough ETH
 
@@ -44,11 +44,13 @@ Add ETH to your wallet on the network you trade on, then retry. Makers need gas 
 
 ## Your shielded balance is too low
 
-The dialog says **Not enough shielded** followed by the token, with the amount needed and the amount you have. Select **Shield more** to shield public tokens on the Shield page, or **Use max** to trade what you hold.
+On the Market, or in the **Top up order** dialog, a notice says **Not enough shielded** followed by the token. If you hold public tokens, select **Shield** followed by the token to shield more on the Shield page. Otherwise, select **Use max** to trade what you hold.
+
+The **Fill order** and **Create order** dialogs show **Insufficient balance** in red instead, and the main button is disabled.
 
 ## An extra approval step appears
 
-The first time you trade a token, confidential trading needs your permission to move it. Fills show this as **Allow** followed by the token. Creating and topping up orders show it as **Set operator for** followed by the token.
+The first time you trade a token, confidential trading needs your permission to move it. The step is **01 Allow**, and the button reads **Allow** followed by the token. You do it once per token.
 
 Confirm the step in your wallet, then continue with the next step.
 
@@ -60,7 +62,7 @@ Pick another pair, using the order counts in the [Select token](/app/trading/fin
 
 ## Your order is delisted or expired
 
-- **Delisted:** the order was filled to nothing. Select **Top up to relist** to bring it back, or **Close order** to finish.
+- **Delisted:** the order was filled to nothing, and it moved to the **Closed** tab of My Orders. Select **Top up to relist** to bring it back, or **Close order** to finish.
 - **Expired:** the order passed its expiry and can no longer be filled. Select **Close order** to return the escrow to your wallet.
 
 ## A closed order shows Claim leftover escrow
@@ -69,10 +71,10 @@ The return transfer did not complete when the order closed. Select **Claim lefto
 
 ## Trading is paused
 
-The dialogs say "Trading is paused." The venue has switched off new orders, fills, and top-ups for now. You can still close orders and reveal size tiers, so escrow and bonds can always be recovered.
+The dialogs say "Trading is paused." The venue has switched off new orders, fills, and top-ups for now. You can still close orders and reveal size buckets, so escrow and bonds can always be recovered.
 
 A transaction can also fail with "This token is not whitelisted for trading." when the venue has removed a token. The same rule applies: you can still close orders and reveal.
 
 ## You are on the wrong account or network
 
-Check the address and network in the wallet chip at the top of the app. Your orders, fills, and permits belong to the connected account. If your wallet is on another network, select **Switch network** in the **Wrong network** banner.
+Check the address and network in the wallet chip at the top of the app. Your orders, fills, and ACPs belong to the connected account. If your wallet is on another network, select **Switch network** in the **Wrong network** banner.
