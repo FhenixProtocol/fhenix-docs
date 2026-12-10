@@ -1,7 +1,7 @@
 ---
 title: "Confidential trading"
 sidebarTitle: "Overview"
-description: "How confidential trading in the Fhenix App works: public prices, encrypted order sizes, size tiers, the two-transaction design, and the fill bond."
+description: "How confidential trading in the Fhenix App works: public prices, encrypted order sizes, size buckets, the two-transaction design, and the fill bond."
 icon: "chart-line"
 ---
 
@@ -15,42 +15,42 @@ Prices are public. Order sizes and fill amounts stay encrypted end to end.
 
 | Public | Private (encrypted) |
 |---|---|
-| Maker and taker addresses, both tokens, price, expiry, size tier, and listing state | Order amounts: escrowed, remaining, deposited over time, and every fill amount |
+| Maker and taker addresses, both tokens, price, expiry, size bucket, and listing state | Order amounts: escrowed, remaining, deposited over time, and every fill amount |
 
 The maker can decrypt their own remaining and deposited amounts to follow fill progress. Nobody else can, including the venue.
 
-## What a size tier is
+## What a size bucket is
 
-The book never shows an order's amount. It shows a size tier: a dollar range computed under FHE (fully homomorphic encryption) from the encrypted amount.
+The book never shows an order's amount. It shows a size bucket: a dollar range computed under FHE (fully homomorphic encryption) from the encrypted amount. The app shows the range wherever an order's size would appear.
 
-| Tier | Range |
+| Order value | The app shows |
 |---|---|
-| Small | $100 to $1K |
-| Medium | $1K to $10K |
-| Large | $10K to $100K |
-| XL | $100K and above |
+| $100 to $1K | `$100 - $1K` |
+| $1K to $10K | `$1K - $10K` |
+| $10K to $100K | `$10K - $100K` |
+| $100K and above | `$100K - $1M` |
 
-The app shows the range, such as `$100 - $1K`, wherever an order's size would appear. It labels the XL range `$100K - $1M`, but every order of $100K or more is in XL.
+Every order of $100K or more shows `$100K - $1M`, even when it is worth more.
 
-You can't create an order worth less than $100. A fill can leave a smaller remainder, which shows as **Under $100**.
+You can't create an order worth less than $100. A fill can leave a smaller remainder, which shows as `< $100`.
 
-The tier is valued at the venue's reference price for the token and is used only for display. Fills always settle at the maker's price.
+The bucket is valued at the venue's reference price for the token and is used only for display. Fills always settle at the maker's price.
 
 ## Why every action takes two transactions
 
-Tokens move in the first transaction. The new remaining amount is encrypted, so a threshold of network nodes decrypts its tier, and a second transaction publishes it. This second transaction is the reveal.
+Tokens move in the first transaction. The new remaining amount is encrypted, so a threshold of network nodes decrypts its size bucket, and a second transaction publishes it. This second transaction is the reveal.
 
 The reveal never moves tokens; it only updates what the book shows. Listing, relisting, and delisting happen only on a reveal, so the book never shows a size the chain has not confirmed.
 
 ## What the fill bond is
 
-Filling an order posts a small, refundable ETH bond, about $5, so the reveal after the fill is not forgotten. Reveal within the exclusive window and the whole bond comes back. The **Fill order** dialog shows the bond and how many minutes the window lasts.
+Filling an order posts a small, refundable ETH bond, about $5, so the reveal after the fill is not forgotten. Reveal within the exclusive window, 10 minutes by default, and the whole bond comes back. The **Fill order** dialog shows the bond and how many minutes the window lasts.
 
-After the window, anyone may reveal on your behalf and keep a bounty from the bond. The rest still returns to you. Makers' reveals, for listing and top-ups, carry no bond.
+After the window, anyone may reveal on your behalf and keep a bounty from the bond, 20% by default. The rest still returns to you. Makers' reveals, for listing and top-ups, carry no bond.
 
 ## What a fill costs
 
-You pay the maker's price for the part of the order that fills, plus gas and the refundable bond. The venue can also charge a protocol fee on fills. When it does, the **Fill order** dialog shows a **Protocol fee** row, and **You receive** is the amount after the fee.
+You pay the maker's price for the part of the order that fills, plus gas and the refundable bond. The venue can also charge a protocol fee on fills. When it does, the **Fill order** dialog shows a **Protocol fee** row, and **Buy** shows the amount after the fee.
 
 ## How an order moves through its lifecycle
 
@@ -59,16 +59,16 @@ You pay the maker's price for the part of the order that fills, plus gas and the
     Choose the token you sell, the token you want back, a price, and an optional expiry. The amount is encrypted in your browser and escrowed. The order shows **Not listed**: escrowed, but not yet visible or fillable.
   </Step>
   <Step title="List it with a reveal">
-    A second transaction, with no bond, proves the order's size tier and lists it in the book. The order shows **Listed**.
+    A second transaction, with no bond, proves the order's size bucket and lists it in the book. The order shows **Listed**.
   </Step>
   <Step title="A taker fills it">
     The taker pays with the token you asked for and receives yours from escrow, atomically. The fill is capped at the order's encrypted remaining amount and at what the taker can pay.
   </Step>
-  <Step title="The new tier is revealed">
-    Every fill and top-up records a new encrypted tier, and the reveal updates the book. Until then, the order shows **Size updating**. An empty tier delists the order.
+  <Step title="The new size bucket is revealed">
+    Every fill and top-up records a new encrypted size bucket, and the reveal updates the book. Until then, the order shows **Size updating**. An empty bucket delists the order.
   </Step>
   <Step title="Deplete, revive, or close">
-    An order filled to nothing shows **Delisted** but keeps its escrow slot; a top-up plus a reveal relists it. An order past its expiry shows **Expired** and can no longer be filled. Closing is final, shows **Closed**, and returns the remaining escrow to the maker.
+    An order filled to nothing shows **Delisted**, moves to the **Closed** tab of My Orders, and keeps its escrow slot. A top-up plus a reveal relists it. An order past its expiry shows **Expired** and can no longer be filled. Closing is final, shows **Closed**, and returns the remaining escrow to the maker.
   </Step>
 </Steps>
 
@@ -76,7 +76,7 @@ You pay the maker's price for the part of the order that fills, plus gas and the
 
 <CardGroup cols={2}>
   <Card title="Get started" icon="rocket" href="/app/trading/get-started">
-    Open Trading, create a permit, and get the assets you need.
+    Open Trading, create an ACP, and get the assets you need.
   </Card>
   <Card title="Finding and filling orders" icon="chart-column" href="/app/trading/find-and-fill">
     Market, order book, token selector, and filling an order.
@@ -94,6 +94,6 @@ You pay the maker's price for the part of the order that fills, plus gas and the
     Masked balances, pending reveals, and fills that did not go through.
   </Card>
   <Card title="Common questions" icon="circle-question" href="/app/trading/faq">
-    Short answers about privacy, tiers, bonds, and prices.
+    Short answers about privacy, size buckets, bonds, and prices.
   </Card>
 </CardGroup>

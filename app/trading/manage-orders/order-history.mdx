@@ -1,15 +1,19 @@
 ---
 title: "Order history"
-description: "See every event on one of your orders, from the initial escrow to top-ups and fills, with amounts decrypted for you and each taker's address."
+description: "See every event on one of your orders, from the initial escrow to top-ups, fills, and closing, with amounts decrypted by your ACP and each taker's address."
 icon: "clock-rotate-left"
 ---
 
 See each event on an order. To open it, select **History** at the bottom of an order in **My Orders**.
 
+<Frame>
+  <img src="/app/trading/images/order-history.png" alt="An order selling fUSD for cUSDC, 1% filled, with History open: two Filled events with the decrypted amounts and the takers addresses, numbered #3 and #2, and the Created event, #1" />
+</Frame>
+
 ## What the list shows
 
-1. **Event type.** **Created** for the initial escrow, **Topped up** for each deposit you added, and **Filled** for each fill.
-2. **Event detail.** "Escrowed" and the amount, "Added" and the amount, or "Sold" one amount "for" another. Amounts are decrypted for you with your permit.
-3. **Counterparty and sequence.** On a fill, "by" and the taker's address. Every event has its number, such as **#3**.
+1. **Event type.** **Created** for the initial escrow, **Topped up** for each deposit you added, **Filled** for each fill, and **Closed** when you closed the order.
+2. **Event detail.** "Escrowed" and the amount, "Added" and the amount, "Sold" one amount "for" another, or "Remaining escrow returned to your wallet". Amounts are decrypted for you with your ACP.
+3. **Counterparty and sequence.** On a fill, "by" and the taker's address. Every event except **Closed** has its number, such as **#3**.
 
 Events are listed newest first. A new order shows "Nothing recorded on this order yet." until its first event loads.

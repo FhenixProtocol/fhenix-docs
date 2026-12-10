@@ -6,14 +6,18 @@ icon: "list"
 
 Select the token on either side of the pair. To open the **Select token** dialog, select the token button in the **Sell** or **Buy** box on the **Market** tab.
 
+<Frame>
+  <img src="/app/trading/images/select-token.png" alt="The Select token dialog for the buy side, with a search field and tokens sorted by open orders: fUSD, cUSDT, and cBTC with one order each, then tokens with none" />
+</Frame>
+
 ## What the dialog shows
 
-1. **Subtitle.** Says which side you are choosing: "From your confidential balance" for **Sell**, or "Orders you could fill with what you sell" for **Buy**.
+1. **Subtitle.** Says which side you are choosing: "From your confidential balance" for **Sell**, or "Orders you could fill with what you sell" for **Buy**. Without a wallet, **Sell** reads "Tokens with a confidential version".
 2. **Search.** Type a name, or paste a token address.
 3. **Token rows.** Every token in the app's token list that has a confidential version, with its logo, symbol, and name. The selected token has a check.
 4. **Right column.** Depends on the side:
     - **Sell:** your **Confidential balance** of each token, or its **Price** when no wallet is connected. A shield icon marks a token you hold only in public form: shield it before you can trade it.
-    - **Buy:** **Open orders**, the number of orders you could fill with the token you sell. Your own orders are included. Tokens with the most orders appear first.
+    - **Buy:** **Open orders**, the number of orders you could fill with the token you sell. Your own orders are included. Tokens with the most orders appear first. When a buy token is already picked, the first row, **All markets for** your sell token, clears it.
 
 ## Steps
 

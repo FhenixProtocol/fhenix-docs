@@ -1,35 +1,44 @@
 ---
 title: "Order book"
-description: "Compare the orders that could fill your amount: what you receive, the price against the market, and the size tier."
+description: "Compare the orders on a pair: what you receive, the price against the market, and how much of your amount each order can fill."
 icon: "book-open"
 ---
 
-Compare the orders that could fill your amount. The book appears on the **Market** tab once you enter an amount, or when you select **View all open orders**.
+Compare the orders on a pair. The book appears on the **Market** tab as soon as you pick both tokens.
+
+## Two views
+
+- **Best matches.** Once you enter an amount, the book lists other makers' orders that can cover it, best price first. **View all orders** under the list switches to the full book. The best matches come back when you change the amount or the pair.
+- **Full book.** Every open order on the pair, your own included. It shows when you have not entered an amount, when no order covers your amount, or after **View all orders**. You can sort it by **Price** or **Order size**.
+
+<Frame>
+  <img src="/app/trading/images/order-book.png" alt="Best matches for 500 cUSDC: the coverage legend, the market price, one order with a green edge delivering 490.19 cUSDT at 1.020 with a masked size in the $1K - $10K bucket, View all orders, and the Create an order box" />
+</Frame>
 
 ## What the screen shows
 
-1. **Best matches and Advanced.** Each tab shows a count. **Best matches** lists other makers' orders that can cover your amount, best price first. **Advanced** lists every open order on the pair, including your own. When **Best matches** is empty, the book switches to **Advanced**.
-2. **Market price.** The reference rate the book compares each order against, for example "Market price: 1 fETH = 3,000 fUSDC". When a live price is missing, the label reads **Last known price**, **Estimate price**, **Reference price**, or **Fixed price** instead.
-3. **Refresh and Create order.** Reload the book, or [post your own order](/app/trading/manage-orders/create-an-order) instead of filling one.
-4. **Coverage legend.** Each row has a colored edge that says how much of your amount it can fill: **Fills all** (green), **May fill part** (amber), or **Fills part** (red). Hover a row for the guaranteed amount.
-5. **Size filter.** On **Advanced** only: **All sizes**, **$100 +**, **$1K +**, **$10K +**, **$100K +**, or **$1M +**.
-6. **You receive.** What the order would deliver for your amount, with its approximate dollar value. On **Advanced**, a row that would take only part of your amount shows how much it would take.
-7. **Price.** The maker's price, green when it beats the market price and red when it is worse. The best-priced row in **Best matches** has a **Best** tag. On **Advanced**, the distance from the market shows as a percentage, and you can sort by price or size.
-8. **Order size.** The encrypted amount shows as `[*******]`, with the tier under it, for example **Range $100 - $1K**.
-9. **Your orders.** On **Advanced**, your own orders are greyed out and show your decrypted remaining amount, labeled **Your order · remaining**. You can't fill your own orders.
-
-The book shows 8 rows at first. Select **Show more** for the rest.
+1. **Head.** The number of open orders, or the coverage legend once you enter an amount. Then the market price and **Refresh**.
+2. **Market price.** The reference rate the book compares each order against, for example "Market price 1 fETH = 3,000.000 fUSDC". When a live price is missing, the label reads **Last known price**, **Estimate price**, **Reference price**, or **Fixed price** instead.
+3. **Coverage legend.** Each row has a colored edge that says how much of your amount it can fill: **Fills all** (green), **May fill part** (amber), or **Fills part** (red). Hover the amount in **You receive** for the guaranteed amount.
+4. **You receive.** What the order would deliver for your amount, with its approximate dollar value. In the full book, a row that would take only part of your amount shows **Up to** and the amount it would take.
+5. **Price.** The maker's price, green when it beats the market price and red when it is worse. In the full book, the best-priced row has a **Best** tag and the distance from the market shows as a percentage.
+6. **Order size.** The encrypted amount shows as `[*******]`, with the size bucket under it, for example **Range $100 - $1K**.
+7. **Your orders.** In the full book, your own orders are greyed out and show your decrypted remaining amount, labeled **Your order · remaining**. You can't fill your own orders.
+8. **Create an order.** The box at the bottom of the book. See [Create an order](/app/trading/manage-orders/create-an-order).
 
 ## Row tags
 
 - **Expires** with a time, in amber: the order expires soon.
-- **Size updating:** a fill or top-up is waiting for its reveal, so the tier may be out of date.
-- **Reveal size tier:** the waiting reveal is for your own fill. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+- **Size updating:** a fill or top-up is waiting for its reveal, so the size bucket may be out of date.
+- **Reveal size bucket:** the waiting reveal is for your own fill. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
 - **Reveal, earn** with an ETH amount: the taker's window has passed, and you can reveal for them and keep the bounty. See [Reveal for a taker](/app/trading/troubleshooting/reveal-for-a-taker).
 
 ## Steps
 
 <Steps>
+  <Step title="Enter an amount">
+    Enter the amount to sell, so each row shows what it would deliver.
+  </Step>
   <Step title="Check the color">
     Prefer a green row. An amber or red row may fill only part of your amount.
   </Step>
@@ -37,7 +46,7 @@ The book shows 8 rows at first. Select **Show more** for the rest.
     Check the price against the market price.
   </Step>
   <Step title="Select an order">
-    Select the row. It loads into the trade panel, and the action button reads **Fill** followed by your amount.
+    Select the row to open the **Fill order** dialog. You can select a row once you enter an amount your balance can pay.
   </Step>
 </Steps>
 

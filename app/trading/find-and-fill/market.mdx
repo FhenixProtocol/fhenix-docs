@@ -1,38 +1,46 @@
 ---
 title: "Market"
-description: "Pick a pair on the Market tab of Trading, enter an amount, read the match summary, and compare the orders in the book that could fill it."
+description: "Pick a pair on the Market tab of Trading, enter an amount, read the match summary, and fill the best match or compare orders in the order book."
 icon: "store"
 ---
 
 Pick a pair, enter an amount, and see which orders could fill it. To open it, select **Trading** in the menu. **Market** is the first tab.
 
+<Frame>
+  <img src="/app/trading/images/trade-panel.png" alt="The trade panel selling 500 cUSDC for 490.19 cUSDT, with both confidential balances, the summary 1 order can fill all of 500.00 cUSDC, best price first, and the Fill best match button" />
+</Frame>
+
 ## What the screen shows
 
-1. **Market, My Orders, and Activity.** The tabs of Trading. **My Orders** shows how many orders you have posted, closed ones included. A **Needs you** tag marks a tab with a reveal waiting for you.
+1. **Market, My Orders, and Activity.** The tabs of Trading. **My Orders** shows how many orders you have posted. A **Needs you** tag marks a tab with a reveal waiting for you.
 2. **How it works.** Opens the in-app explainer and FAQ. See [Help in the app](/app/trading/in-app-help).
 3. **Trade panel.** Where you set what you want to trade.
     1. **Sell.** Enter the amount you want to pay and choose the token. **Balance** shows your confidential balance in brackets, and the line under the amount shows its dollar value.
     2. **Swap.** The arrow button between the boxes switches the sell and buy tokens.
-    3. **Buy.** Choose the token you want to receive. Until you pick one, the button reads **Select token**. **Clear** removes the buy token, so you see every market for the token you sell. The amount here is read-only: grey while it previews the best match, solid once you select an order. The box reads **Buy at most** when the order may not cover your whole amount.
+    3. **Buy.** Choose the token you want to receive. Until you pick one, the button reads **Select token**. **Clear** removes the buy token, so you see every market for the token you sell. The amount here is read-only: what the best match would deliver. The box reads **Buy at most** when the best match may not cover your whole amount.
     4. **Match summary.** One line above the button that says how many orders can fill your amount, for example "2 orders can fill all of 500 fUSDC, best price first."
-    5. **Selected order.** The price and tier of the order you picked.
-    6. **Action button.** Its label tells you what is missing: **Select a token to buy**, **Enter an amount**, or **Select an order to fill**. Once you select an order, it reads **Fill** followed by your amount, and opens the [Fill order](/app/trading/find-and-fill/fill-an-order) dialog.
+    5. **Action button.** Its label tells you what is missing: **Select a token to buy**, **Enter an amount**, or **Pick an order to fill**. When an order can fill your amount, it reads **Fill best match** and opens the [Fill order](/app/trading/find-and-fill/fill-an-order) dialog for the best order.
 4. **Right panel.** Changes as you go:
-    - **Markets for** your sell token, before you pick a buy token. Each row is a token you can buy, with its order count, tier range, best price, and distance from the market price. Select a row to pick that token.
-    - **Pair summary**, once you pick a buy token. It shows **Open orders**, **Best price** against the market, and the market price. **View all open orders** lists every order on the pair without an amount.
-    - The [order book](/app/trading/find-and-fill/order-book), once you enter an amount.
+    - **Markets for** your sell token, before you pick a buy token. Each row is a token you can buy, with its order count, size bucket range, best price, and distance from the market price. Select a row to pick that token.
+    - The [order book](/app/trading/find-and-fill/order-book), once you pick a buy token.
 
-If nobody has posted an order for the pair, the panel says so and offers **Create order**, and the action button reads **No orders for this pair**.
+<Frame>
+  <img src="/app/trading/images/markets-for.png" alt="Markets for cUSDC, 3 open orders across 3 tokens: fUSD, cUSDT, and cBTC, each with one order, its size bucket, its best price, and its distance from the market price" />
+</Frame>
+
+If nobody has posted an order for the pair, the panel says "Nobody is selling" the token yet and offers **Create order**. The action button reads **No orders for this pair**.
+
+If your amount is more than your confidential balance, a notice under **Sell** says **Not enough shielded** followed by the token, with **Use max** and a link to shield more.
 
 ## On smaller screens
 
-Below desktop width, the right panel moves under the trade panel. A **View orders** link under the match summary scrolls to the list. When you scroll past the trade panel, a bar at the bottom keeps your amount and the action button in view. Selecting an order opens a sheet at the bottom with **You pay**, **You receive**, and the action button.
+Below desktop width, the right panel moves under the trade panel, and a link under the match summary scrolls to the orders. Once you enter an amount and scroll past the trade panel, a bar at the bottom keeps your amount, what you receive, and the action button in view.
 
 ## Steps
 
 <Steps>
   <Step title="Choose the token to sell">
-    Pick the token you pay with in **Sell**. If you hold it only in public form, select **Open wallet** to shield it first.
+    Pick the token you pay with in **Sell**. If you hold it only in public form, select **Shield** followed by the token to shield it first.
   </Step>
   <Step title="Choose the token to buy">
     Pick a row under **Markets for**, or use the token button in **Buy**.
@@ -41,10 +49,10 @@ Below desktop width, the right panel moves under the trade panel. A **View order
     Enter the amount to sell, then read the match summary.
   </Step>
   <Step title="Pick an order">
-    Compare the orders in the book and select one.
+    Select **Fill best match**, or select any order in the book. Either one opens the **Fill order** dialog.
   </Step>
 </Steps>
 
 <Note>
-Balances and amounts in brackets are confidential values decrypted locally for you. Other users see only tiers. Without a permit they show as `[*******]`: select one to create a permit.
+Balances and amounts in brackets are confidential values decrypted locally for you. Other users see only size buckets. Without an ACP they show as `[*******]`: select one to create an ACP.
 </Note>

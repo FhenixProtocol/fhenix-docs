@@ -1,7 +1,7 @@
 ---
 title: "Common questions"
 sidebarTitle: "FAQ"
-description: "Short answers about privacy, size tiers, reveals, bonds, prices, and closing orders."
+description: "Short answers about privacy, size buckets, reveals, bonds, prices, and closing orders."
 icon: "circle-question"
 ---
 
@@ -13,13 +13,13 @@ icon: "circle-question"
     Any token in the app's token list that has a confidential version, on Arbitrum One or Ethereum. The **Select token** dialog on the Market tab lists them, with the number of open orders for each token you could buy.
   </Accordion>
   <Accordion title="How is my order size kept private?">
-    The amount is encrypted on your device before it is escrowed, and it stays encrypted onchain. The contract computes a size tier from it under FHE and publishes only that. Only you can decrypt your remaining amount.
+    The amount is encrypted on your device before it is escrowed, and it stays encrypted onchain. The contract computes a size bucket from it under FHE and publishes only that. Only you can decrypt your remaining amount.
   </Accordion>
-  <Accordion title="What is a size tier?">
-    A dollar range, not a number: Small is $100 to $1K, Medium $1K to $10K, Large $10K to $100K, and XL $100K and above. It is the only public signal of an order's size. See [What a size tier is](/app/trading#what-a-size-tier-is).
+  <Accordion title="What is a size bucket?">
+    A dollar range, not a number: `$100 - $1K`, `$1K - $10K`, `$10K - $100K`, or `$100K - $1M`, which covers every order of $100K and above. It is the only public signal of an order's size. See [What a size bucket is](/app/trading#what-a-size-bucket-is).
   </Accordion>
   <Accordion title="Why does every action take two transactions?">
-    Your tokens move in the first transaction. The new tier is encrypted, so a threshold of network nodes decrypts it, and a second transaction, the reveal, publishes it. The reveal never moves tokens.
+    Your tokens move in the first transaction. The new size bucket is encrypted, so a threshold of network nodes decrypts it, and a second transaction, the reveal, publishes it. The reveal never moves tokens.
   </Accordion>
   <Accordion title="What do I need in my wallet to trade?">
     A confidential balance of the token you sell, and ETH for gas. Takers also need ETH for the refundable fill bond.
@@ -37,10 +37,10 @@ icon: "circle-question"
     Confidential transfers are all or nothing. If your balance cannot cover the full payment, nothing is paid and nothing is released. Size the fill to what you can pay.
   </Accordion>
   <Accordion title="Can I change or cancel an order?">
-    You can top up a listed or delisted order; a reveal then updates its tier. You cannot change the price; close the order and post a new one. You can close an order whenever you like, and the remaining escrow returns to your wallet.
+    You can top up a listed or delisted order; a reveal then updates its size bucket. You cannot change the price; close the order and post a new one. You can close an order whenever you like, and the remaining escrow returns to your wallet.
   </Accordion>
   <Accordion title="What do Not listed, Listed, Delisted, Expired, and Closed mean?">
-    Not listed: escrowed but not yet listed; select **List order** in My Orders. Listed: visible and fillable. Delisted: filled to nothing and removed from the book; a top-up relists it. Expired: past its expiry and no longer fillable; close it to get the escrow back. Closed: closed for good, with the escrow returned.
+    Not listed: escrowed but not yet listed; select **List order** in My Orders. Listed: visible and fillable. Delisted: filled to nothing and removed from the book; it moves to the **Closed** tab of My Orders, and a top-up relists it. Expired: past its expiry and no longer fillable; close it to get the escrow back. Closed: closed for good, with the escrow returned.
   </Accordion>
   <Accordion title="Who can close an expired order?">
     Anyone, but the escrow and any maker bond always return to the maker. An order without an expiry can only be closed by its maker.
@@ -62,9 +62,9 @@ icon: "circle-question"
     The reference rate the book compares each order against. When live prices exist for both tokens, the book labels it **Market price**. Otherwise it reads **Last known price**, **Estimate price**, **Reference price**, or **Fixed price**. Fills always settle at the maker's price.
   </Accordion>
   <Accordion title="What happens if trading is halted?">
-    The venue can delist a single token or pause the venue. Neither traps funds: closing orders and revealing tiers stay available, so escrow and bonds can always be recovered.
+    The venue can delist a single token or pause the venue. Neither traps funds: closing orders and revealing size buckets stay available, so escrow and bonds can always be recovered.
   </Accordion>
   <Accordion title="Is private the same as anonymous?">
-    No. Amounts are encrypted, but maker and taker addresses, tokens, prices, and tiers are public.
+    No. Amounts are encrypted, but maker and taker addresses, tokens, prices, and size buckets are public.
   </Accordion>
 </AccordionGroup>

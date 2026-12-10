@@ -4,26 +4,27 @@ description: "Post an order at your own price with an encrypted amount, then lis
 icon: "plus"
 ---
 
-Post an order at your own price with an encrypted amount. To open the **Create order** dialog, select **Create order** on the **My Orders** tab, or in the order book on the **Market** tab. From the Market, the dialog opens with the pair you were looking at. From My Orders, you pick both tokens.
+Post an order at your own price with an encrypted amount. To open the **Create order** dialog, select **Create order** on the **My Orders** tab, or **Create an order** at the bottom of the order list on the **Market** tab. From the Market, the dialog opens with the pair, the side, and the amount you entered. From My Orders, you pick both tokens.
+
+<Frame>
+  <img src="/app/trading/images/create-order.png" alt="The Create order dialog: Sell 500 cUSDC, Buy 500.135462 cUSDT with the order size $100 - $1K, the market rate as the price placeholder, Expires set to Never, steps 01 Allow done and 02 Create order current, and the Create order button" />
+</Frame>
 
 ## What the dialog shows
 
-1. **Direction tag.** States what the order does, for example **Buy fETH**. It appears once you pick both tokens.
-2. **You escrow.** The amount and token you lock in the order, with your confidential **Balance**. It reads **Insufficient balance** in red when the amount is more than you hold.
-3. **Swap.** The arrow button switches the escrow and receive tokens.
-4. **You receive.** The amount you get back if the order fills completely. You can type here instead: the app then works out the price from both amounts.
-5. **Price.** Your price, in the paying token per unit of the token you receive. The grey placeholder is the current market rate. If you leave the field empty, the order posts at that rate.
-6. **Expires.** **Never** (the default), **1 day**, **7 days**, **30 days**, or **Custom**. With a preset, the exact date and time shows next to the label. **Custom** opens **Pick date and time**.
-7. **Order size.** The tier range the book will show, such as `$100 - $1K`, and the approximate dollar value. Only this tier is published; the amount stays encrypted.
-8. **Steps.** **01 Set operator**, **02 Create order**, and **03 List order**. If you already set the operator for this token, the steps start at **Create order**.
-9. **Main button.** Names the next action: **Set operator for** followed by the token, then **Create order**.
+1. **Sell.** The amount and token you lock in the order, with your confidential **Balance**. It reads **Insufficient balance** in red when the amount is more than you hold.
+2. **Swap.** The arrow button switches the two tokens.
+3. **Buy.** The amount you get back if the order fills completely. You can type here instead: the app then works out the price from both amounts. Under it, **Order size** shows the bucket range the book will show, such as `$100 - $1K`, and the approximate dollar value. Only this bucket is published; the amount stays encrypted.
+4. **Price.** Your price, in the paying token per unit of the token you receive. The grey placeholder is the current market rate. If you leave the field empty, the order posts at that rate. A warning appears when your price is worse than the market for you.
+5. **Expires.** **Never** (the default), **1 day**, **7 days**, **30 days**, or **Custom**. With a preset, the exact date and time shows next to the label. **Custom** opens **Pick date and time**.
+6. **Steps.** **01 Allow**, **02 Create order**, and **03 List order**. If you already allowed this token, step 01 shows as done.
+7. **Main button.** Names the next action: **Allow** followed by the token, then **Create order**.
 
 The dialog can also show:
 
-- **Fill it instead**, when an open order already matches your price. It takes you to the Market with that order selected.
-- **Minimum order is $100**, when the order is worth less.
+- **Minimum order is $100.00**, when the order is worth less.
 - **Price out of range**, or the closest price the pair supports.
-- A refundable maker bond line, only when the venue charges makers a bond. By default it does not.
+- A maker bond in the **Create order** step, only when the venue charges makers a bond. By default it does not.
 
 ## Steps
 
@@ -34,17 +35,17 @@ The dialog can also show:
   <Step title="Set an expiry (optional)">
     Pick how long the order stays fillable. **Never** keeps it listed until you close it.
   </Step>
-  <Step title="Set the operator">
-    The first time you sell a token, select **Set operator for** followed by the token, and confirm in your wallet. This lets confidential trading escrow that token. You do it once per token.
+  <Step title="Allow the token">
+    The first time you sell a token, select **Allow** followed by the token, and confirm in your wallet. This lets confidential trading move that token. You do it once per token.
   </Step>
   <Step title="Create the order">
-    Select **Create order**. The app encrypts your amount, then asks you to confirm in your wallet. Your tokens move into escrow, and the dialog shows **Your order is escrowed**.
+    Select **Create order**. The app encrypts your amount, then asks you to confirm in your wallet. Your tokens move into escrow, and the dialog says **One step left**: takers can't see the order until you list it.
   </Step>
   <Step title="List the order">
-    Under **Last step · list it in the book**, wait for the size tier to decrypt, then select **List order** and confirm in your wallet. This reveals the tier and lists the order. Listing carries no bond.
+    Wait for the size bucket to decrypt, then select **List order** and confirm in your wallet. This reveals the bucket and lists the order. Listing carries no bond.
   </Step>
   <Step title="Finish">
-    The dialog shows **Your order is in the book**. Select **Done**, or **Create another**.
+    The dialog shows **Your order is in the book**, with what you sell, what a full fill pays, the price, the size bucket, and the expiry. Select **Done**, or **Create another**.
   </Step>
 </Steps>
 

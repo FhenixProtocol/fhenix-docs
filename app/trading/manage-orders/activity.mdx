@@ -1,35 +1,42 @@
 ---
 title: "Activity"
-description: "Review the fills you made as a taker, with amounts decrypted for you, and complete pending reveals."
+description: "Follow every order you made or filled, action by action, and complete pending reveals."
 icon: "wave-pulse"
 ---
 
-Review the fills you made as a taker. To open it, select **Trading** in the menu, then the **Activity** tab.
+Follow every order you made or filled. To open it, select **Trading** in the menu, then the **Activity** tab.
+
+<Frame>
+  <img src="/app/trading/images/activity.png" alt="Activity with 7 orders: each card shows the pair, Your order or Filled by you, the latest action, and the action count. The expanded fUSD to cUSDC order lists two Sold fills, Listed, and Created, each with View tx" />
+</Frame>
 
 ## What the screen shows
 
-1. **Filled orders.** The orders you filled, with a count beside the heading. Orders waiting for a reveal from you appear first. Select an order to expand or collapse it.
-    1. **Summary row.** The token you paid and the token you received, the price, the number of fills, and when you last filled it. A **Needs you** tag means you can reveal now. **Size updating** means a reveal is waiting on someone else.
-    2. **Price.** The order's exchange rate and its units, for example fUSDC per fETH.
-    3. **Order size.** The order's public tier range, not the amount you filled.
-    4. **Maker.** The address of the maker who posted the order.
-    5. **Expires.** The order's expiry, or **Never**.
-    6. **Your fills.** Each fill you made on the order, with **You paid** and **You received** decrypted for you, and **View tx**. A **Reveal pending** tag marks a fill waiting for its reveal.
-2. **Browse the market.** Returns you to the **Market** tab.
-3. **Reveal all.** When two or more reveals are waiting, a panel above the list settles them in one transaction. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
-4. **Empty state.** "Nothing filled yet." until you fill an order, with a shortcut back to the market.
+1. **Activity.** The heading, with the number of orders, and **Browse the market** to go back to the **Market** tab.
+2. **Reveal banner.** When one reveal is waiting for you, a **Size bucket reveal needed.** banner appears above the list. When two or more are waiting, a panel settles them all in one transaction. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+3. **Orders.** One card per order, newest first. Select a card to expand or collapse it.
+    1. **Summary row.** The two tokens, from your side, and **Your order** or **Filled by you**. A tag shows the latest action: **Created**, **Listed**, **Topped up**, **Bought**, **Sold**, **Revealed**, or **Closed**. The row also counts the actions and shows when the last one happened.
+    2. **Needs you.** You can reveal a size bucket after your fill now. **Reveal pending** means a reveal for one of your fills is waiting, but you can't do it yet.
+    3. **Actions.** Expanded, the card lists each action, newest first, with its time and **View tx**. Amounts are decrypted for you.
+        - "Escrowed" and the amount when the order was created, and "Added" and the amount for a top-up.
+        - "In the book" when it was listed.
+        - "Paid" one amount "for" another when you filled it, or "Sold" one amount "for" another when your order was filled.
+        - The revealed size bucket.
+        - "Remaining escrow returned to your wallet" when it was closed.
+4. **Show more.** Loads older orders after the first 20.
+5. **Empty state.** "Nothing here yet." until you create or fill an order, with a shortcut to the market.
 
 ## Steps
 
 <Steps>
   <Step title="Open Activity">
-    Open **Activity** after a fill.
+    Open **Activity** after you create or fill an order.
   </Step>
-  <Step title="Confirm the fill">
-    Expand the order to check what you paid and received.
+  <Step title="Check the actions">
+    Expand the order to check what happened and what you paid or received.
   </Step>
   <Step title="Complete any reveal">
-    If the order shows **Needs you**, reveal its size tier to get your bond back. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
+    If the order shows **Needs you**, reveal its size bucket to get your bond back. See [Reveal after your fill](/app/trading/troubleshooting/reveal-after-your-fill).
   </Step>
 </Steps>
 
