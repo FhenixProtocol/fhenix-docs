@@ -49,7 +49,7 @@ def check(path: Path):
         if not front.get("description"):
             err(1, "frontmatter", "Missing frontmatter `description`. One sentence saying what the page covers.")
 
-    in_fence, fence_marker, fence_line = False, "", 0
+    fence_marker, fence_line = "", 0
     last_level = 1  # the H1 Mintlify renders from the frontmatter title
 
     for i in range(body_start, len(lines)):
@@ -60,14 +60,14 @@ def check(path: Path):
         fence = re.match(r'^(```+|~~~+)(.*)$', stripped)
         if fence:
             marker, info = fence.group(1), fence.group(2).strip()
-            if not in_fence:
-                in_fence, fence_marker, fence_line = True, marker[:3], n
+            if not fence_marker:
+                fence_marker, fence_line = marker, n
                 if not info:
                     err(n, "code-lang", "Code block has no language tag. Add one, plus a filename where the reader needs to know where the code goes.")
-            elif marker.startswith(fence_marker):
-                in_fence = False
+            elif marker.startswith(fence_marker) and not info:
+                fence_marker = ""
             continue
-        if in_fence:
+        if fence_marker:
             continue
 
         heading = re.match(r'^(#{1,6})\s+(\S.*)$', line)
@@ -94,7 +94,7 @@ def check(path: Path):
             if 'alt=' not in match.group(0):
                 err(n, "alt-text", "`<img>` has no `alt` attribute.")
 
-    if in_fence:
+    if fence_marker:
         err(fence_line, "code-fence", "Code block is never closed.")
 
     return errors
