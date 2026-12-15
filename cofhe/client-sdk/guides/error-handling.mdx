@@ -11,8 +11,9 @@ All SDK operations return values directly and throw typed `CofheError` objects o
 import { isCofheError, CofheErrorCode, Encryptable } from '@cofhe/sdk';
 
 try {
-  const [encrypted] = await client
+  const encrypted = await client
     .encryptInputs([Encryptable.uint32(42n)])
+    .setConsumingContract(contractAddress)
     .execute();
 } catch (err) {
   if (isCofheError(err)) {
@@ -40,7 +41,10 @@ Because the four are optional, guard each one rather than assuming it is there:
 
 ```typescript
 try {
-  await client.encryptInputs([Encryptable.uint32(42n)]).execute();
+  await client
+    .encryptInputs([Encryptable.uint32(42n)])
+    .setConsumingContract(contractAddress)
+    .execute();
 } catch (err) {
   if (isCofheError(err)) {
     console.error(err.code, err.message);
